@@ -1,4 +1,6 @@
 # Never commit proprietary firmware, private captures, or local build outputs
+BODYDATA.DAT
+ILCE-7M4-*.DAT
 *.fdat
 *.FDAT
 *.[dD][aA][tT]
@@ -21,11 +23,13 @@ s709Cubes.zip
 .env.*
 *.log
 *.serial
+.cache/
 .scratch/
 archives/
 private/
 firmware/
 out/
+work/
 .venv/
 __pycache__/
 .DS_Store

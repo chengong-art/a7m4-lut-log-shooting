@@ -1,38 +1,52 @@
 # 离线复现与构建指南（Sony ILCE-7M4 6.02）
 
-本指南说明如何从**你自备的 Sony 官方 6.02 固件**与**上游开源仓库**完全离线复现本项目的补丁产物，并逐字节核对 SHA-256。
+本指南同时覆盖 **一键完整打包（`python3 build.py`）** 与 **底层分步补丁应用（`tools/apply_unified.py`）**。
 
-> 本仓库不提供任何 Sony 固件镜像、`librawrec*.so` 二进制或签名密钥。所有构建步骤均在本地离线完成。
-
----
-
-## 前置准备
-
-1. **Python 3.10+**（`tools/apply_unified.py` 与 `scripts/check_sha256.py` 仅依赖 Python 标准库，无需 `pip install`）。
-2. **Sony 官方 ILCE-7M4 `6.02` `BODYDATA.DAT`**：
-   - 文件大小：`757,480,856` 字节
-   - SHA-256：`ad6df47a0a93a46336b9920a0d8891d0c766f8c96fa68ebda8685f6c21621188`
-   - 校验命令：
-     ```sh
-     python3 scripts/check_sha256.py /path/to/BODYDATA.DAT official-602-bodydata
-     ```
-3. **上游 `xcsilent/a7iv-video-extensions` (`60489debb`) 产物**：
-   - 按上游仓库说明，以官方 `6.02` 固件为输入生成 `appFw.so`、`CPAPP-B.BIN`、`libmpr.so`（以及上游自带的 `librawrec.so` 和 `librawrec_core.so`）。
-   - 用本仓库脚本核对输入基线 SHA-256：
-     ```sh
-     python3 scripts/check_sha256.py /path/to/xc/appFw.so xc-60489debb-appfw
-     python3 scripts/check_sha256.py /path/to/xc/CPAPP-B.BIN xc-60489debb-cpapp
-     python3 scripts/check_sha256.py /path/to/xc/libmpr.so xc-60489debb-libmpr
-     ```
-4. **若构建完整融合版（`--unified`）**，还需从官方 `6.02` AP 分区（`nflasha15` ext2）提取：
-   - `/lib/libObj.so`（SHA-256：`0d4957f95e73b3ab643ef584c53f37de71098d3e353de15d3088651710ca2ba6`，可用 `official-602-libobj` 预设校验）
-   - `/share/app/string_*.uxc` 中的 34 个共享语言 UXC 文件（不含 `*_f.uxc`、`*_g.uxc`、`*_func_j.uxc`、`*_horizontal.uxc`、`*_vertical.uxc`）
+> 本仓库不提供任何 Sony 固件镜像、`librawrec*.so` 二进制或签名私钥。
 
 ---
 
-## 模式 A：仅叠加 Cine EI（`--cineei-only`）
+## 方式一：一键完整构建 `out/BODYDATA.DAT`（推荐）
 
-仅在 Latest XC (`60489debb`) 基础上应用 Phase 10 Cine EI（160 处 AP 补丁 + 6 处 CP 补丁）：
+### 1. 安装系统依赖（零 Python `pip` 依赖）
+- **macOS**：`brew install e2fsprogs mtools openssl git`
+- **Ubuntu / Debian**：`sudo apt update && sudo apt install -y e2fsprogs mtools openssl git`
+
+### 2. 准备官方 Sony 6.02 `BODYDATA.DAT`
+- 文件大小：`757,480,856` 字节
+- SHA-256：`ad6df47a0a93a46336b9920a0d8891d0c766f8c96fa68ebda8685f6c21621188`
+- 可独立校验：`python3 scripts/check_sha256.py /path/to/BODYDATA.DAT official-602-bodydata`
+
+### 3. 运行一键构建器
+
+```sh
+# 完整融合版（默认：XC 60489debb + Cine EI + ER C1 + M20 + M18 + 34 UXC，自动生成个人 RSA-2048 密钥并完成 15/15 往返校验）
+python3 build.py --stock /path/to/BODYDATA.DAT
+
+# 仅 XC + Cine EI
+python3 build.py --stock /path/to/BODYDATA.DAT --mode cineei-only
+
+# 使用本地已克隆的上游 XC 仓库（全程无网）与指定私钥
+python3 build.py \
+  --stock /path/to/BODYDATA.DAT \
+  --xc-dir /path/to/a7iv-video-extensions \
+  --private-key /path/to/updater_private.pem \
+  --declare-version 6.03 \
+  --out-dir ./out
+```
+
+输出目录 `out/` 包含：
+- `BODYDATA.DAT`（加密并签名、已完成完整往返校验）
+- `my_updater_private.pem` & `my_updater_public.pem`（或使用指定私钥时导出的 `updater_public.pem`）
+- `build_receipt.json`（完整版本、输入输出 SHA-256 与校验项计数）
+
+---
+
+## 方式二：仅应用底层二进制补丁（`tools/apply_unified.py`）
+
+如果你已经手动准备了上游 `xcsilent/a7iv-video-extensions@60489debb` 生成的 `appFw.so`、`CPAPP-B.BIN`、`libmpr.so` 以及官方 `6.02` 的 `libObj.so` 和 34 个共享 `string_*.uxc`，可直接调用零依赖纯 Python 脚本：
+
+### A. 仅叠加 Cine EI（`--cineei-only`）
 
 ```sh
 python3 tools/apply_unified.py \
@@ -42,15 +56,11 @@ python3 tools/apply_unified.py \
   --out-dir ./out_cineei
 ```
 
-预期产物 SHA-256（可用 `scripts/check_sha256.py` 独立复核）：
+预期产物 SHA-256：
 - `out_cineei/appFw.cineei.so`：`9177a3ea2edc73ec441140d7bc6f1e0103e64bfdbd39eb69eb9481bde900457e`（预设 `cineei-only-appfw`）
 - `out_cineei/CPAPP-B.cineei.BIN`：`dc9d12055221104df2ac821c5cbc23a848774d5ef679d28b217025fdf66ef783`（预设 `cineei-only-cpapp`）
 
----
-
-## 模式 B：完整融合版（`--unified`，推荐）
-
-在 Latest XC (`60489debb`) 上一键应用 **Phase 10 Cine EI + ER C1 (M04/M10/M13/M14) + ER M20 (Waveform V2 + Level) + ER M18 (LCD Color Calibration + libObj + 34 UXCs)**：
+### B. 完整融合版（`--unified`）
 
 ```sh
 python3 tools/apply_unified.py \
@@ -69,8 +79,6 @@ python3 tools/apply_unified.py \
 - `out_unified/libmpr.merged.so`（1 处补丁）：`a3e0c502a343a9ec4d8ef588d77b8cde4b51aef32e56194a91bac78cc7cf7bf1`（预设 `unified-libmpr`）
 - `out_unified/libObj.merged.so`（5 处补丁，零体积增长）：`56a0ccd6ef8257999c50fc828fdcec27663479f76025800232fe967bc9d09d7d`（预设 `unified-libobj`）
 - `out_unified/uxc/string_*.uxc`：34/34 个字库全部完成逐条往返验证（`count = 2248`，`h3 = 0x008c88c8`，逐文件 SHA-256 见 `patches/er_compat/uxc_additions.json`）
-
-> 提示：完整运行时还需要搭配上游 `xcsilent/a7iv-video-extensions@60489debb` 生成的 `librawrec.so`（`8ca8372b...`）与 `librawrec_core.so`（`0bf9aa95...`），请直接从上游构建获取。
 
 ---
 
