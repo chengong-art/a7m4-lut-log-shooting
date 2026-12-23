@@ -1,0 +1,79 @@
+{
+  "schema": "a7m4-unified-manifest/1",
+  "device_model": "Sony ILCE-7M4",
+  "firmware_version": "6.02",
+  "upstream_references": {
+    "xcsilent_a7iv_video_extensions": "60489debb69cda069b67ee6f1a75e9c1cfc97c689d5710802d39c1df06c9dad4",
+    "erlla_sony_a7m4_custom_firmware": "f1e2e8a7b89b0e8263fdbe0e3dd745b2ddec2c71"
+  },
+  "expected_inputs_sha256": {
+    "xc_appFw.so": "0de401914d89f772c695b72c7d43a0d93c819050fbd19dfaa067018e4f8034b3",
+    "xc_CPAPP-B.BIN": "9a1a0e03906a6a3fe473959603146118177f0b9d0d18ee11c04a80ce959645db",
+    "xc_libmpr.so": "27de47c38d7c8b89cbf54168c25a568b3985d2542c01d9ac424b0e770dc7abe7",
+    "stock_libObj.so": "0d4957f95e73b3ab643ef584c53f37de71098d3e353de15d3088651710ca2ba6",
+    "xc_librawrec.so_upstream_ref": "8ca8372b1b018123f9984a3a0d829f5c0f12435e3e42b9a6fc91f0fced49be50",
+    "xc_librawrec_core.so_upstream_ref": "0bf9aa952f7e0ffc194b30fb7d03739fa1a06d037da52da8ff7d9fc4b732804d"
+  },
+  "expected_unified_outputs_sha256": {
+    "appFw.merged.so": {
+      "bytes": 98212632,
+      "sha256": "3f61be26892befea5466ebc599ff0dc9811eb5cb3f73906f0a00904ce484339b",
+      "patch_count": 276
+    },
+    "CPAPP-B.merged.BIN": {
+      "bytes": 16236816,
+      "sha256": "2d3bd7c436697599058bc96ddec13ef323711af517ca90d2717f2e63c42bd811",
+      "patch_count": 26
+    },
+    "libmpr.merged.so": {
+      "bytes": 3549952,
+      "sha256": "a3e0c502a343a9ec4d8ef588d77b8cde4b51aef32e56194a91bac78cc7cf7bf1",
+      "patch_count": 1
+    },
+    "libObj.merged.so": {
+      "bytes": 2884880,
+      "sha256": "56a0ccd6ef8257999c50fc828fdcec27663479f76025800232fe967bc9d09d7d",
+      "patch_count": 5
+    },
+    "uxc_banks": {
+      "count": 34,
+      "h3": "0x008c88c8",
+      "merged_entry_count": 2248
+    }
+  },
+  "memory_map_non_overlapping": {
+    "ap_pt_load0_rx_caves": {
+      "cineei_p10": "0x03F7D300..0x03F7D980",
+      "er_m20": "0x03F7DA00..0x03F7FB19",
+      "er_m18": "0x03F81000..0x03F86308"
+    },
+    "ap_pt_load1_bss_rw": {
+      "ph1_p_memsz_bump": "0x03E949B8 -> 0x03E969B8 (end_va 0x08F63000)",
+      "xc_bss": "0x08F5FFD0..0x08F60FFF",
+      "er_m20_bss": "0x08F61000..0x08F61AB8",
+      "er_m18_bss": "0x08F62000..0x08F62F48"
+    },
+    "cp_stream_and_tail": {
+      "xc_stream": "0x01564410..0x015679AC",
+      "cineei_cp_code": "0x015679C0..0x01567EA7 (fo 0x00F435B0, 1255 B)",
+      "cineei_cp_ch_cache": "0x01567F00..0x01567F54",
+      "cineei_cp_ei_diag": "0x01567F60..0x01567F64",
+      "xc_tail_reserved": "0x01567FC0..0x01568000 (VEF_MASK 0x01567FC0 read-only checked for VEF playback, never clobbered)"
+    },
+    "cp_data_rx_and_ext2_32kb": {
+      "shared_cp_ext2_loader": "0x01045D00..0x01045DB4 (fo 0x00F3DD00)",
+      "er_m20_bridges": "0x01045E00..0x01045E28 (fo 0x00F3DE00)",
+      "er_m18_bridges": "0x01045E80..0x01045EA8 (fo 0x00F3DE80)",
+      "er_m20_ext2_rx": "0x02AF8000..0x02AF8BA0 (fo 0x00F44000)",
+      "er_m18_ext2_rx": "0x02AFC000..0x02AFC960 (fo 0x00F48000)"
+    },
+    "cp_rw_state": {
+      "er_m18_state": "0x00117040..0x00117840",
+      "er_m20_state": "0x001178C0..0x00117EB4"
+    },
+    "uxc_string_rids": {
+      "er_m18": "0x0204E89F..0x0204E8A4 (6 IDs)",
+      "er_m20": "0x0204E8C0..0x0204E8C7 (8 IDs)"
+    }
+  }
+}

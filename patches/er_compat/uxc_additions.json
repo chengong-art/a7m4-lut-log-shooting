@@ -1,0 +1,339 @@
+{
+  "schema": "a7m4-uxc-additions/1",
+  "note": "Contains ONLY the 14 added string entries for ER M18 (6 IDs) and ER M20 (8 IDs). Zero Sony stock strings are included.",
+  "added_count": 14,
+  "entries": {
+    "0x0204e89f": {
+      "feature": "er_m18_lcd_calibration",
+      "sc": "屏幕校色",
+      "tc": "螢幕校色",
+      "en": "LCD Calibration"
+    },
+    "0x0204e8a0": {
+      "feature": "er_m18_lcd_calibration",
+      "sc": "调节显示屏白平衡、伽马与饱和度。",
+      "tc": "調節螢幕白平衡、伽瑪與飽和度。",
+      "en": "Adjust LCD color balance, gamma, and saturation."
+    },
+    "0x0204e8a1": {
+      "feature": "er_m18_lcd_calibration",
+      "sc": "开始调色",
+      "tc": "開始調色",
+      "en": "Start Calibration"
+    },
+    "0x0204e8a2": {
+      "feature": "er_m18_lcd_calibration",
+      "sc": "关闭菜单并在当前画面底部打开调色栏。",
+      "tc": "關閉選單並在目前畫面底部開啟調色欄。",
+      "en": "Close menu and open LCD calibration bar."
+    },
+    "0x0204e8a3": {
+      "feature": "er_m18_lcd_calibration",
+      "sc": "恢复出厂色彩",
+      "tc": "恢復原廠色彩",
+      "en": "Reset to Stock"
+    },
+    "0x0204e8a4": {
+      "feature": "er_m18_lcd_calibration",
+      "sc": "清除已保存的屏幕校色并恢复原厂色彩。",
+      "tc": "清除已儲存的螢幕校色並恢復原廠色彩。",
+      "en": "Clear saved calibration and restore stock LCD colors."
+    },
+    "0x0204e8c0": {
+      "feature": "er_m20_waveform_level",
+      "sc": "波形图显示",
+      "tc": "波形圖顯示",
+      "ja": "波形モニター表示",
+      "en": "Waveform Display"
+    },
+    "0x0204e8c1": {
+      "feature": "er_m20_waveform_level",
+      "sc": "开启后使用实时测光波形图替换取景直方图显示。",
+      "tc": "開啟後使用即時測光波形圖替換取景直方圖顯示。",
+      "ja": "ライブビューのヒストグラムを波形モニター表示に切り替えます。",
+      "en": "Replaces the Live View histogram with a real-time exposure waveform."
+    },
+    "0x0204e8c2": {
+      "feature": "er_m20_waveform_level",
+      "sc": "以实时曝光波形图替代取景直方图显示。",
+      "tc": "以即時曝光波形圖替代取景直方圖顯示。",
+      "ja": "ヒストグラムの代わりに波形モニターを表示します。",
+      "en": "Displays the real-time exposure waveform instead of the histogram."
+    },
+    "0x0204e8c3": {
+      "feature": "er_m20_waveform_level",
+      "sc": "保持原厂直方图显示样式。",
+      "tc": "保持原廠直方圖顯示樣式。",
+      "ja": "標準のヒストグラムを表示します。",
+      "en": "Displays the standard camera histogram."
+    },
+    "0x0204e8c4": {
+      "feature": "er_m20_waveform_level",
+      "sc": "直方图水平线",
+      "tc": "直方圖水平線",
+      "ja": "ヒストグラム水準器",
+      "en": "Level on Histogram"
+    },
+    "0x0204e8c5": {
+      "feature": "er_m20_waveform_level",
+      "sc": "开启后在直方图和波形图取景界面同时显示电子水平仪。",
+      "tc": "開啟後在直方圖和波形圖取景介面同時顯示電子水平儀。",
+      "ja": "ヒストグラム／波形モニター表示時に電子水準器を同時表示します。",
+      "en": "Displays the digital level gauge together with the histogram and waveform."
+    },
+    "0x0204e8c6": {
+      "feature": "er_m20_waveform_level",
+      "sc": "在直方图和波形图界面叠加显示电子水平仪。",
+      "tc": "在直方圖和波形圖介面疊加顯示電子水平儀。",
+      "ja": "ヒストグラムおよび波形モニター画面に電子水準器を重ねて表示します。",
+      "en": "Overlays the digital level gauge on both histogram and waveform views."
+    },
+    "0x0204e8c7": {
+      "feature": "er_m20_waveform_level",
+      "sc": "仅在水平仪显示模式下显示电子水平仪。",
+      "tc": "僅在水平儀顯示模式下顯示電子水平儀。",
+      "ja": "電子水準器は水準器表示モードでのみ表示します。",
+      "en": "Shows the digital level gauge only in level display mode."
+    }
+  },
+  "expected_34_banks": {
+    "string_arabic.uxc": {
+      "lang": "en",
+      "stock_sha256": "52b057d35fd46ea9d1dbbd8091a3277bb7b118d3e136888c2353377dc3307f7a",
+      "merged_sha256": "b7e8b705c0e4c87894304ae2e4e51ab0e6a028576f16c3b57d50d2c7502e12ae",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_brazilianportuguese.uxc": {
+      "lang": "en",
+      "stock_sha256": "02e333dff1da56970c664814ba17af8e13e7a554733610a48e72a84cf1228691",
+      "merged_sha256": "9cd732c75fea1c9e9f28468f118db062f7d89f21381a7e8d92db1bd0ea59bdc4",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_bulgarian.uxc": {
+      "lang": "en",
+      "stock_sha256": "eea758a4b3801726ab0043dfd9889b269043285d2ebfd5a704f2fd63b6e847a7",
+      "merged_sha256": "a0cc195c8ca558dfb33d79f4af3175aeb579f647916cec3a4399267aa7ead72d",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_canadianfrench.uxc": {
+      "lang": "en",
+      "stock_sha256": "04f36f39087f6cd3edd411af20ee671e9046a621c47d42efd80cab5e560addb6",
+      "merged_sha256": "f0d8126c2f755880faf7391303a895c8d68f8b103b1ddaab04af100a43d93df9",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_croatian.uxc": {
+      "lang": "en",
+      "stock_sha256": "6d2aa7d6bf7316dd4242a4e611d55f9fb5f0cd29ab7bbaeeb81daf4967be0d02",
+      "merged_sha256": "67b90dfddb6197c258ee5d62a3c2b3abe74a3ec97cee8e5885f951b9900fd343",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_czech.uxc": {
+      "lang": "en",
+      "stock_sha256": "8cb472270e076613b78218bb21523fc890517c28f3b9701c60ce7107593db154",
+      "merged_sha256": "0015f744b4c0c038c07a32f6a12969a76c14aaced8eb1c2df0a1ac83c53b6473",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_danish.uxc": {
+      "lang": "en",
+      "stock_sha256": "ecd3af3683dff6bad9dd93bcdad2dc900dc643d2b4bac00c4f73fd9ae6307db4",
+      "merged_sha256": "a69bd0c33e28933f1868a1ec667d9a97f8011651da3bcc36f51dcc872371f8f0",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_dutch.uxc": {
+      "lang": "en",
+      "stock_sha256": "395bb304c5da27330198edf6e2d5a24f60516f259dfe33eb9dd649fc1467f13a",
+      "merged_sha256": "2f2c3a4f606e39011d0850044e6258ab069d3f48579e5c14b83515bcefe01fc8",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_english.uxc": {
+      "lang": "en",
+      "stock_sha256": "3e805056864865a816080d371a493ee6c2c4ca44999332d7dcfdca85037c5705",
+      "merged_sha256": "3d04bbd06524d3cce5b775497cd6ced1646f104a88040b0da23ccfa5c98ebb3f",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_finnish.uxc": {
+      "lang": "en",
+      "stock_sha256": "bb58073aaebc3ba3ed47879b64ddf20a8bbbe0317604832906f69cf2a9aad6c5",
+      "merged_sha256": "81a73572b7a8ba25dca387b071bc637d79d5d7e472fe56f149213269b834dd07",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_french.uxc": {
+      "lang": "en",
+      "stock_sha256": "f704928eb4a1215e913b8b68411d9af9208b4e4c9d9a221c7a97cfd2940689e1",
+      "merged_sha256": "605fa7ecedb8c5d686dabd82a3d80fe3c84198786530622facd524f936049828",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_german.uxc": {
+      "lang": "en",
+      "stock_sha256": "8a7009437564aa0c4c4544b9e9d3c0d748c3aab4c71e9415829952d789fec881",
+      "merged_sha256": "95b30064f3fe2cd76e2d81b5d861cb9873fbf9962030bc14471e09fd1f1edb1a",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_greek.uxc": {
+      "lang": "en",
+      "stock_sha256": "951d2186ecc8d1cc6c35cea9a55a0236796f81978e277b2db662d45bf4208b67",
+      "merged_sha256": "877f1a40c5d2c55bcbc6c240344e8f1ae309a42617800b1ac136fe51ef555d7d",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_hindi.uxc": {
+      "lang": "en",
+      "stock_sha256": "5d2d5009a47c83f26ec9072dbf01f54bdc6003f715d62cd26d1c9cac86946331",
+      "merged_sha256": "fdbc18fff5e1a02a4e2bd45ff34fb143a60cf1099065996a94d332b5a8c70bef",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_hungarian.uxc": {
+      "lang": "en",
+      "stock_sha256": "9a4a4c160e2b7ba3dbd52f4ea9ebd1dd78df541057ccd16273481eaf6a831334",
+      "merged_sha256": "d01249ddd237f291a8d6dbd31a3bbd6ec4943c8283550f09d8d9f7c6651538a5",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_indonesia.uxc": {
+      "lang": "en",
+      "stock_sha256": "55de00778c8fe3525cd39007bb05073e3ee45ba31085d67835ec35042c954817",
+      "merged_sha256": "8122071488af386c4b72b72da0f4e8d7b2a71ef2157bfce24cf1fc22b9a4c218",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_italian.uxc": {
+      "lang": "en",
+      "stock_sha256": "a446be64086fe40922b57a94ec83d3f02797d2f164aa26ca8c8cd8970258c50a",
+      "merged_sha256": "a6e5f49e15e4a600efaa764d1a1fe9d0b86a81cabfe10c041f09e913a6c81fce",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_japanese.uxc": {
+      "lang": "ja",
+      "stock_sha256": "bc40480eb05a61229237eda2bada49173c7568887746c5a216a34cc8a04c90dc",
+      "merged_sha256": "19f2568bd83388a4b0395f35375435c6e9fdb6d9a43fec319b50b69dee4c675e",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_korean.uxc": {
+      "lang": "en",
+      "stock_sha256": "f45e8cc15438014460981e2b2241778f900ce1c72541c63248c98507e511bbd6",
+      "merged_sha256": "84c7812b7712e98d3ffd3161f22f7273f307ad1763f8c22cab04afcf3ee65070",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_malay.uxc": {
+      "lang": "en",
+      "stock_sha256": "c51ce04ca761408a530c85f22feab71972a947361818a3c48e4ae35606db36f1",
+      "merged_sha256": "16c7f2298d7364d3494031ec4e4596970a2c87684ea89cd394631c1f0d1c9fbb",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_norwegian.uxc": {
+      "lang": "en",
+      "stock_sha256": "0f290f11b11cce87588897d8cca71e1b36c73b605acf1ebd259f6d2daaa1d0e4",
+      "merged_sha256": "0f7a8563fd2a4f336face9adb19d968f54ff8d428401226d5f03eb1aa8fbcd42",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_persian.uxc": {
+      "lang": "en",
+      "stock_sha256": "c4656c9756409df058fef0f1b0c5fb6ae692b7281c72f1ca1b2e520fcea8302c",
+      "merged_sha256": "111cb43c21148c4429b292f9d22f87f86859673bd6e3a93ef342bf4345dc3526",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_polish.uxc": {
+      "lang": "en",
+      "stock_sha256": "84bd869ec28c308bc77e640821d7ccb738c7e9e821daf9dd44cf67f5985594c5",
+      "merged_sha256": "3accf0e264d0480e01679a95aa87f6a640ebcfa78e85c0dc9b0cbfef7cacaeaa",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_portuguese.uxc": {
+      "lang": "en",
+      "stock_sha256": "804d960d66d3de50c49fc626634f5112673139d6cc4471bfc10cc0c95770c18d",
+      "merged_sha256": "248bee95f55e56e9399108bfcdd597f9d3ff085d4f4800481dcc7a014f4ef8c2",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_romanian.uxc": {
+      "lang": "en",
+      "stock_sha256": "8410e5899271ed5bb90cd4f797c112ecabcfcbbd65c00659b78543a9c45e3794",
+      "merged_sha256": "5c9ff6bb7b723a220b653b3b71fccf7b04bcc0725fb4b684901c29d2b34c833d",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_russian.uxc": {
+      "lang": "en",
+      "stock_sha256": "526581a782c558fc1f05ee4b4bd94529ec08c7c07374f8a357e7871bbdfff106",
+      "merged_sha256": "073f83ebeca24a8ad5065550635b1852f2f1a6c09946117f4a2c305af488ca3d",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_simplifiedchinese.uxc": {
+      "lang": "sc",
+      "stock_sha256": "69f05187fff318c9f06eb468703a81b62792d1c272091cc47ef35cad68bb27f3",
+      "merged_sha256": "75f400d9dce2b7e3fe659a3fdf829f973fdb940bc5a55ffafd2ba75e3299c639",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_spanish.uxc": {
+      "lang": "en",
+      "stock_sha256": "0ff85e42ced4ae163116d6b88ba7a15bb553ae507ddaa5a85ab9a5ec443bb4b1",
+      "merged_sha256": "c7a33458e2ff03665be14eb6a01e9f1aa70ba60b4232198b8e2b3b1a5796a1e0",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_swedish.uxc": {
+      "lang": "en",
+      "stock_sha256": "1d53df5ff5c046ca93710a8ecee70865e39560be9459599205969070412a90aa",
+      "merged_sha256": "42e6c60d99fd76875a7812bbd18c1c4cebee8f3571f72b64207e40058da1cf1f",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_thai.uxc": {
+      "lang": "en",
+      "stock_sha256": "2456a15dcabf47d71670596a8121daaff4b6d4c7a766d59ec2c4b327216fb1e0",
+      "merged_sha256": "241700d5c8b74ac79edf2b89b2181641f856904a79d476b3992180888c4d5025",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_traditionalchinese.uxc": {
+      "lang": "tc",
+      "stock_sha256": "a4f22ce817990de5570fe61bebb3475a00cc3b90b5fc08f204af7f60669b835b",
+      "merged_sha256": "ae0fa0de12ce2feba53bebf5267b729b41144449ebf225b991d7080f4869dd28",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_turkish.uxc": {
+      "lang": "en",
+      "stock_sha256": "29437ccf1e36a5bc5c772099d7b8c110c933b11f28ebf1054605ff33a9ab8339",
+      "merged_sha256": "85d5b08a4b51afdf6750db15df868fc941bc836ba2f6e2298cca4ef550f7aebb",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_ukrainian.uxc": {
+      "lang": "en",
+      "stock_sha256": "8c5fc3d4b92dff02129d9079912fd6a925721efc2bc5b613ba00efd45b76136e",
+      "merged_sha256": "23259edf7057e8c10bb662a98dd2a3bd95e9044ba4e2b55142e0d41a16d9c85b",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    },
+    "string_vietnamese.uxc": {
+      "lang": "en",
+      "stock_sha256": "4d4a488e03f18cd9559c0781d8c00a23a8fc14ce10d37c40ab11ee0cf38f56e1",
+      "merged_sha256": "aa32fb511f9be4b8efde85459380c6fe1d9d4e8815515c986f8198a2a52b416f",
+      "merged_entry_count": 2248,
+      "h3": "0x8c88c8"
+    }
+  }
+}

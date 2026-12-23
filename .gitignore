@@ -5,8 +5,12 @@
 s709Cubes.zip
 *.img
 *.bin
+*.BIN
 *.elf
 *.so
+*.uxc
+*.o
+*.a
 *.dmp
 *.dump
 *.pcap
@@ -21,6 +25,7 @@ s709Cubes.zip
 archives/
 private/
 firmware/
+out/
 .venv/
 __pycache__/
 .DS_Store

@@ -1,53 +1,79 @@
-# 从 Sony 原厂 6.02 包重建 v3e2-once
+# 离线复现与构建指南（Sony ILCE-7M4 6.02）
 
-只需自备 Sony α7 IV（ILCE-7M4）6.02 的原厂 `BODYDATA.DAT`。脚本会从 Sony 下载固定版本的 S709 LUT 数据。已有 `s709Cubes.zip` 时，可指定本地路径完成全程离线构建。
+本指南说明如何从**你自备的 Sony 官方 6.02 固件**与**上游开源仓库**完全离线复现本项目的补丁产物，并逐字节核对 SHA-256。
 
-产物仅供离线研究。它是明文、未签名的 FDAT，`release_ready=false`。
+> 本仓库不提供任何 Sony 固件镜像、`librawrec*.so` 二进制或签名密钥。所有构建步骤均在本地离线完成。
 
-## 1. 获取并核对原厂文件
+---
 
-从 [Sony 官方 6.02 下载页](https://support.sony.jp/electronics/support/software/00400195) 取得 `BODYDATA.DAT`。文件大小为 757,480,856 字节。文件名可以不同，SHA-256 必须为 `ad6df47a0a93a46336b9920a0d8891d0c766f8c96fa68ebda8685f6c21621188`。构建器会再次核对尺寸和摘要。
+## 前置准备
 
-## 2. 准备 Python 环境
+1. **Python 3.10+**（`tools/apply_unified.py` 与 `scripts/check_sha256.py` 仅依赖 Python 标准库，无需 `pip install`）。
+2. **Sony 官方 ILCE-7M4 `6.02` `BODYDATA.DAT`**：
+   - 文件大小：`757,480,856` 字节
+   - SHA-256：`ad6df47a0a93a46336b9920a0d8891d0c766f8c96fa68ebda8685f6c21621188`
+   - 校验命令：
+     ```sh
+     python3 scripts/check_sha256.py /path/to/BODYDATA.DAT official-602-bodydata
+     ```
+3. **上游 `xcsilent/a7iv-video-extensions` (`60489debb`) 产物**：
+   - 按上游仓库说明，以官方 `6.02` 固件为输入生成 `appFw.so`、`CPAPP-B.BIN`、`libmpr.so`（以及上游自带的 `librawrec.so` 和 `librawrec_core.so`）。
+   - 用本仓库脚本核对输入基线 SHA-256：
+     ```sh
+     python3 scripts/check_sha256.py /path/to/xc/appFw.so xc-60489debb-appfw
+     python3 scripts/check_sha256.py /path/to/xc/CPAPP-B.BIN xc-60489debb-cpapp
+     python3 scripts/check_sha256.py /path/to/xc/libmpr.so xc-60489debb-libmpr
+     ```
+4. **若构建完整融合版（`--unified`）**，还需从官方 `6.02` AP 分区（`nflasha15` ext2）提取：
+   - `/lib/libObj.so`（SHA-256：`0d4957f95e73b3ab643ef584c53f37de71098d3e353de15d3088651710ca2ba6`，可用 `official-602-libobj` 预设校验）
+   - `/share/app/string_*.uxc` 中的 34 个共享语言 UXC 文件（不含 `*_f.uxc`、`*_g.uxc`、`*_func_j.uxc`、`*_horizontal.uxc`、`*_vertical.uxc`）
 
-在仓库根目录运行。使用 Python 3.10–3.13。本地输出目录应支持硬链接（例如 APFS、ext4、NTFS），预留 3 GB 可用空间，不含原厂文件本身。FAT 或 exFAT 不支持所需的硬链接。
+---
 
-如尚未取得仓库，先运行 `git clone https://github.com/chengong-art/a7m4-lut-log-shooting.git`，再执行 `cd a7m4-lut-log-shooting`。
+## 模式 A：仅叠加 Cine EI（`--cineei-only`）
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r tools/repack/requirements.txt
-```
-
-Windows 可用 `py -3.13 -m venv .venv`（按已安装的版本调整），并用 `.venv\Scripts\python.exe` 替换文中各步的 `.venv/bin/python`。
-
-## 3. 从原厂包构建候选
-
-将 `BODYDATA.DAT` 放在仓库根目录，或传入该文件的实际路径。
-
-```sh
-.venv/bin/python scripts/check_sha256.py BODYDATA.DAT ad6df47a0a93a46336b9920a0d8891d0c766f8c96fa68ebda8685f6c21621188
-.venv/bin/python tools/repack/build_from_stock.py BODYDATA.DAT --output v3e2-once.fdat
-```
-
-如需使用本地 LUT 数据，在第二条命令末尾加上 `--s709-zip /path/to/s709Cubes.zip`。原始 ZIP 可从 [Sony 官方 S709 页面](https://www.sony.jp/ls-camera/knowledge/) 或 [Sony 下载链接](https://www.sony.jp/ls-camera/knowledge/data/s709Cubes.zip) 获取。脚本会核对 ZIP 和 `.cube` 成员的 SHA-256。输出路径已存在时请换一个文件名。
-
-构建分四步。首先将原厂包解码为明文 FDAT。然后取出 AP 与 CP 分区并准备 LUT 文件。随后从原厂 `appFw.so` 重建候选 AP 分区。最后回填 AP 和原厂 CP，更新分区校验表，校验完整输出后才生成 `v3e2-once.fdat`。`v3b.fdat`、私有 QEMU 夹具和历史候选都无需准备。
-
-## 4. 核对输出
+仅在 Latest XC (`60489debb`) 基础上应用 Phase 10 Cine EI（160 处 AP 补丁 + 6 处 CP 补丁）：
 
 ```sh
-.venv/bin/python scripts/check_sha256.py v3e2-once.fdat 22e8bf6a7039f6aed375b8c0bdf6c284cf0c0f83ff9a72d089ff007ba82e7a5f
+python3 tools/apply_unified.py \
+  --cineei-only \
+  --xc-appfw /path/to/xc/appFw.so \
+  --xc-cpapp /path/to/xc/CPAPP-B.BIN \
+  --out-dir ./out_cineei
 ```
 
-通过时命令退出码为 `0`。该摘要标识已归档的历史候选。AP、CP、`appFw.so` 和校验表的摘要见 [证据状态](STATUS.md#已登记身份-sha-256)。
+预期产物 SHA-256（可用 `scripts/check_sha256.py` 独立复核）：
+- `out_cineei/appFw.cineei.so`：`9177a3ea2edc73ec441140d7bc6f1e0103e64bfdbd39eb69eb9481bde900457e`（预设 `cineei-only-appfw`）
+- `out_cineei/CPAPP-B.cineei.BIN`：`dc9d12055221104df2ac821c5cbc23a848774d5ef679d28b217025fdf66ef783`（预设 `cineei-only-cpapp`）
 
-## 构建参数为何固定
+---
 
-归档候选的 ext2 分区包含特定的 inode、物理块分配和时间字段。一般文件系统工具即使写入相同文件，也可能产生不同的分区字节。[布局文件](../tools/repack/v3e2_ap_layout.json) 记录这份候选的文件位置、项目补丁和 ext2 元数据差量。其余 `appFw.so` 字节从读者提供的原厂包取得。两种 `.LUT` 由脚本生成，`.cube` 取自 Sony ZIP。归档的空闲块和块尾还留有旧测试数据与搬移残留，由公式和原厂字节还原。
+## 模式 B：完整融合版（`--unified`，推荐）
 
-`LUT008.LUT` 按归档候选的历史采样方式重建。该方式只采样原始 S709 立方体边长的 1/32，生成的 16 位字最大值为 23（单位值对应 8192）。复现保留这份近黑数据。项目另保留原样的 Sony S709 `.cube` 文件。
+在 Latest XC (`60489debb`) 上一键应用 **Phase 10 Cine EI + ER C1 (M04/M10/M13/M14) + ER M20 (Waveform V2 + Level) + ER M18 (LCD Color Calibration + libObj + 34 UXCs)**：
 
-如已持有 `v3b` 的 AP 分区，可继续使用 `scripts/patch_v3b_p15.py` 做历史对照。低层容器提取和回填工具见 [组包器参考](../tools/repack/README.md)。
+```sh
+python3 tools/apply_unified.py \
+  --unified \
+  --xc-appfw /path/to/xc/appFw.so \
+  --xc-cpapp /path/to/xc/CPAPP-B.BIN \
+  --xc-libmpr /path/to/xc/libmpr.so \
+  --stock-libobj /path/to/stock_602/libObj.so \
+  --stock-uxc-dir /path/to/stock_602/uxc \
+  --out-dir ./out_unified
+```
 
-QEMU 和 Unicorn 的历史观察见 [证据状态](STATUS.md)。本构建指南验收的是文件字节。真实机身、自然菜单触发、CP MLUT 消费、预览与录像仍未验证。
+预期产物 SHA-256：
+- `out_unified/appFw.merged.so`（276 处补丁）：`3f61be26892befea5466ebc599ff0dc9811eb5cb3f73906f0a00904ce484339b`（预设 `unified-appfw`）
+- `out_unified/CPAPP-B.merged.BIN`（26 处补丁）：`2d3bd7c436697599058bc96ddec13ef323711af517ca90d2717f2e63c42bd811`（预设 `unified-cpapp`）
+- `out_unified/libmpr.merged.so`（1 处补丁）：`a3e0c502a343a9ec4d8ef588d77b8cde4b51aef32e56194a91bac78cc7cf7bf1`（预设 `unified-libmpr`）
+- `out_unified/libObj.merged.so`（5 处补丁，零体积增长）：`56a0ccd6ef8257999c50fc828fdcec27663479f76025800232fe967bc9d09d7d`（预设 `unified-libobj`）
+- `out_unified/uxc/string_*.uxc`：34/34 个字库全部完成逐条往返验证（`count = 2248`，`h3 = 0x008c88c8`，逐文件 SHA-256 见 `patches/er_compat/uxc_additions.json`）
+
+> 提示：完整运行时还需要搭配上游 `xcsilent/a7iv-video-extensions@60489debb` 生成的 `librawrec.so`（`8ca8372b...`）与 `librawrec_core.so`（`0bf9aa95...`），请直接从上游构建获取。
+
+---
+
+## 关于历史 `v3e2-once` 离线复现
+
+2026-11-20 阶段的早期 LUT 离线研究（`v3e2-once`）文档已完整归档至 [docs/archive/v3e2-once/REPRODUCE.md](archive/v3e2-once/REPRODUCE.md)，对应的底层 FDAT 重组工具仍保留于 `tools/repack/`。

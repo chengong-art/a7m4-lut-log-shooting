@@ -1,36 +1,37 @@
-# v3e2-once 研究状态和证据边界
+# 验证状态与 SHA-256 身份表（ILCE-7M4 6.02）
 
-离线构建于 2026-11-21 验证。历史仿真依据原研究仓库 `chengong-art/log-shooting-v3e2-once-20261120` 分支的文档修订 `48e1ee3`。
+本文档严格区分**离线审计/仿真验证**与**实机硬件验证**，不把离线通过混同为实机通过。
 
-| 项目 | 已记录结果 | 证据类别 | 是否实机确认 |
+---
+
+## 1. 功能验证边界矩阵
+
+| 模块 / 阶段 | 离线静态 + Unicorn / 字节审计 | 实机硬件观察状态 | 说明 |
 |---|---|---|---|
-| 版本 / FDAT 成员身份 | 产物和 p15/p8/SUM SHA-256 已记录 | 离线哈希 / 身份表 | 否 |
-| 从原厂 `BODYDATA.DAT` 重建 v3e2 | macOS arm64、Python 3.10。自动下载 Sony LUT ZIP 与读取本地 ZIP 各构建一份，`cmp` 均与归档逐字节相同（754,521,088 字节） | 离线构建 | 否 |
-| 进入 LUT 相关 AP 通路 | QEMU 观察到非零 `BUF` 和 `ELUT` 包头。同一回放中的 `INIT_EXIT=0` 来自 SD 初始化 | QEMU 夹具 | 否 |
-| `S709C → Init → LUT001` 路径 | Unicorn 模拟替身调用符合预期 | 人工调用 / 模拟 | 否 |
-| 真实 `mpr Init` 返回、LUT001 后续加载 | 未完整观测 | 未验证 | 否 |
-| 自然菜单 / 模式 UI | 未验证 | 未验证 | 否 |
-| 目标 LUT 槽 / CP MLUT 硬件消费 | 未验证 | 未验证 | 否 |
-| 真实预览与录像像素 | 未验证 | 未验证 | 否 |
-| Sony 原厂升级机制支持 | 候选是**未签名的明文 FDAT** | 不支持安装声明 | 否 |
+| **Phase 10 Cine EI（独立叠加于 XC）** | **PASS**（全套 AP/CP 补丁洞、PIE 重定位、EI 桥接、双原生 ISO 800/3200、按键/拨轮提升与反事实负控回归全部通过） | **已实机验证**（ILCE-7M4 6.02） | 实机确认 Log Shooting 四档菜单、Cine EI / Cine EI Quick 切换、双原生 ISO 800/3200、实时取景 EI 增益、物理 ISO 键与拨轮联动正常工作。 |
+| **CP VEF 回放 `4x` 增益隔离修复（P1-1）** | **PASS**（128/128 VEF 回放用例 + 8/8 实时拍摄 `out0/REC` 隔离用例） | 待融合包冷启实测 | 补丁已整合至 `patches/cineei/src/cp_xc_latest_cave.c` 与 `cp_cineei_patches.json`。 |
+| **Unified Merge（XC `60489debb` + Cine EI + ER C1 + M20 + M18）** | **PASS**（255/255 独立离线审计通过：0 字节重叠、0 杂散字节、M18/M20/Cine EI 全部 Unicorn 回归 + 34/34 UXC 往返校验） | 待整机 SD 更新后冷启实测 | 所有二进制补丁均满足零重叠内存图（见 [ARCHITECTURE.md](ARCHITECTURE.md)）与精确 SHA-256 绑定。 |
+| **历史 `v3e2-once`（2026-11-20 归档）** | 离线 FDAT 字节复现通过（`release_ready=false`） | 未实机验证（已归档） | 详见 [docs/archive/v3e2-once/STATUS.md](archive/v3e2-once/STATUS.md)。 |
 
-**`release_ready=false`，禁止真实机身刷写。**
+---
 
-## v3b 组件验证的范围
+## 2. 权威 SHA-256 身份表
 
-v3b 复核只确认了测试工装直接调用 setter 的路径，以及 QEMU 客体 CPU 上三线性测试程序的像素比对。自然菜单触发、目标槽实际写入、CP MLUT 消费、预览和录像仍待验证。v3b 完整功能的复核结论为 `UNVERIFIED`。
+所有摘要均可使用 `python3 scripts/check_sha256.py <file> <preset>`（运行 `--list-presets` 查看全部预设名）独立核对：
 
-## 已登记身份 SHA-256
-
-| 对象 | SHA-256 |
-|---|---|
-| Sony 官方 6.02 `BODYDATA.DAT` | `ad6df47a0a93a46336b9920a0d8891d0c766f8c96fa68ebda8685f6c21621188` |
-| 原厂明文 FDAT 基线 | `4fd810b8d20ea239e0df01aded90687baef1ca2c8df208a7f58c4989f85799c3` |
-| 历史 v3b 候选 FDAT（用于 v3b 对照） | `84a96f461a89acd799ba01dca0acfc4d7f0b9adb21461c230a3049a9e838a20c` |
-| **v3e2-once FDAT** | `22e8bf6a7039f6aed375b8c0bdf6c284cf0c0f83ff9a72d089ff007ba82e7a5f` |
-| v3e2 p15 / `dev/nflasha15` | `76fbffb9c3b6a497261210eb4be98d5805bbf13f3b00347b334e99a58e055d66` |
-| 原厂 p8 / `dev/nflasha8`（未变） | `62d16a76ac949e7f9ec5b9b1a46c7cdc65148b1a169b8d617c83c441d7806aee` |
-| `part_image.sum` | `a7532719f25647679352570bdda6c2e1069073de158d9a473c4028b524e1d540` |
-| v3e2 `lib/appFw.so` | `8f028645da512fcf7adb7eff22eb0add864f5399e6a198eb197186e4dda82574` |
-
-按 [公开复现指南](REPRODUCE.md) 可核对原厂包与产物身份。整包字节一致性属于离线验收。
+| 对象 | 大小 (Bytes) | SHA-256 | 预设名 |
+|---|---|---|---|
+| Sony 官方 6.02 `BODYDATA.DAT` | `757,480,856` | `ad6df47a0a93a46336b9920a0d8891d0c766f8c96fa68ebda8685f6c21621188` | `official-602-bodydata` |
+| Sony 官方 6.02 `libObj.so` | `2,884,880` | `0d4957f95e73b3ab643ef584c53f37de71098d3e353de15d3088651710ca2ba6` | `official-602-libobj` |
+| Latest XC (`60489debb`) `appFw.so` | `98,212,632` | `0de401914d89f772c695b72c7d43a0d93c819050fbd19dfaa067018e4f8034b3` | `xc-60489debb-appfw` |
+| Latest XC (`60489debb`) `CPAPP-B.BIN` | `16,236,816` | `9a1a0e03906a6a3fe473959603146118177f0b9d0d18ee11c04a80ce959645db` | `xc-60489debb-cpapp` |
+| Latest XC (`60489debb`) `libmpr.so` | `3,549,952` | `27de47c38d7c8b89cbf54168c25a568b3985d2542c01d9ac424b0e770dc7abe7` | `xc-60489debb-libmpr` |
+| Latest XC (`60489debb`) `librawrec.so`（上游参考） | `71,472` | `8ca8372b1b018123f9984a3a0d829f5c0f12435e3e42b9a6fc91f0fced49be50` | `xc-60489debb-librawrec` |
+| Latest XC (`60489debb`) `librawrec_core.so`（上游参考） | `146,664` | `0bf9aa952f7e0ffc194b30fb7d03739fa1a06d037da52da8ff7d9fc4b732804d` | `xc-60489debb-librawrec-core` |
+| **Cine EI-Only `appFw.cineei.so`**（160 补丁） | `98,212,632` | `9177a3ea2edc73ec441140d7bc6f1e0103e64bfdbd39eb69eb9481bde900457e` | `cineei-only-appfw` |
+| **Cine EI-Only `CPAPP-B.cineei.BIN`**（6 补丁） | `16,236,816` | `dc9d12055221104df2ac821c5cbc23a848774d5ef679d28b217025fdf66ef783` | `cineei-only-cpapp` |
+| **Unified `appFw.merged.so`**（276 补丁） | `98,212,632` | `3f61be26892befea5466ebc599ff0dc9811eb5cb3f73906f0a00904ce484339b` | `unified-appfw` |
+| **Unified `CPAPP-B.merged.BIN`**（26 补丁） | `16,236,816` | `2d3bd7c436697599058bc96ddec13ef323711af517ca90d2717f2e63c42bd811` | `unified-cpapp` |
+| **Unified `libmpr.merged.so`**（1 补丁） | `3,549,952` | `a3e0c502a343a9ec4d8ef588d77b8cde4b51aef32e56194a91bac78cc7cf7bf1` | `unified-libmpr` |
+| **Unified `libObj.merged.so`**（5 补丁，零增长） | `2,884,880` | `56a0ccd6ef8257999c50fc828fdcec27663479f76025800232fe967bc9d09d7d` | `unified-libobj` |
+| **Unified 34 语种 UXC 字库**（+14 条） | 34 files | 逐文件哈希见 `patches/er_compat/uxc_additions.json`（`count=2248`, `h3=0x008c88c8`） | — |

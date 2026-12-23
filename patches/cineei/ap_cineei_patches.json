@@ -1,0 +1,1610 @@
+{
+  "schema": "a7m4-cineei-ap-patches/1",
+  "target_binary": "appFw.so",
+  "target_firmware": "ILCE-7M4 6.02 + xcsilent/a7iv-video-extensions@60489debb",
+  "expected_base_sha256": "0de401914d89f772c695b72c7d43a0d93c819050fbd19dfaa067018e4f8034b3",
+  "expected_output_sha256": "9177a3ea2edc73ec441140d7bc6f1e0103e64bfdbd39eb69eb9481bde900457e",
+  "patch_count": 160,
+  "patches": [
+    {
+      "id": "t1_rx_cave_core",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f7d300",
+      "size": 52,
+      "expected_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "new_hex": "1f100071e0279f1ac0035fd61f080071e0279f1ac0035fd6000400511f340071e0279f1ac0035fd61f340071e0279f1ac0035fd6",
+      "va": "0x03f7d300",
+      "desc": "Tier 1 RX cave (0x3f7d300..0x3f7d334, 52B): sensor-independent stubs S_lt4, S_lt2, S_1_13, S_lt13."
+    },
+    {
+      "id": "validator_0x059e_data",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x056047e0",
+      "size": 8,
+      "expected_hex": "58ba0b0500000000",
+      "new_hex": "00d3f70300000000",
+      "va": "0x056147e0",
+      "desc": "0x560c110[0x059e] (PRM_setting_log_shooting) validator fn0 -> 0x3f7d300 (.data.rel.ro)"
+    },
+    {
+      "id": "validator_0x059e_rela",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x00929268",
+      "size": 8,
+      "expected_hex": "58ba0b0500000000",
+      "new_hex": "00d3f70300000000",
+      "va": "0x00929268",
+      "desc": "0x560c110[0x059e] (PRM_setting_log_shooting) R_AARCH64_RELATIVE r_addend -> 0x3f7d300 (.rela.dyn)"
+    },
+    {
+      "id": "validator_0x0664_data",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x05605a70",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "0cd3f70300000000",
+      "va": "0x05615a70",
+      "desc": "0x560c110[0x0664] (PRM_setting_base_iso) validator fn0 -> 0x3f7d30c (.data.rel.ro)"
+    },
+    {
+      "id": "validator_0x0664_rela",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0092ad50",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "0cd3f70300000000",
+      "va": "0x0092ad50",
+      "desc": "0x560c110[0x0664] (PRM_setting_base_iso) R_AARCH64_RELATIVE r_addend -> 0x3f7d30c (.rela.dyn)"
+    },
+    {
+      "id": "validator_0x0667_data",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x05605ab8",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "18d3f70300000000",
+      "va": "0x05615ab8",
+      "desc": "0x560c110[0x0667] (PRM_setting_exposure_index_base_iso_low) validator fn0 -> 0x3f7d318 (.data.rel.ro)"
+    },
+    {
+      "id": "validator_0x0667_rela",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0092ad98",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "18d3f70300000000",
+      "va": "0x0092ad98",
+      "desc": "0x560c110[0x0667] (PRM_setting_exposure_index_base_iso_low) R_AARCH64_RELATIVE r_addend -> 0x3f7d318 (.rela.dyn)"
+    },
+    {
+      "id": "validator_0x1f95_data",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0562b708",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "28d3f70300000000",
+      "va": "0x0563b708",
+      "desc": "0x560c110[0x1f95] (EI_EV_offset_quick) validator fn0 -> 0x3f7d328 (.data.rel.ro)"
+    },
+    {
+      "id": "validator_0x1f95_rela",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x00967350",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "28d3f70300000000",
+      "va": "0x00967350",
+      "desc": "0x560c110[0x1f95] (EI_EV_offset_quick) R_AARCH64_RELATIVE r_addend -> 0x3f7d328 (.rela.dyn)"
+    },
+    {
+      "id": "validator_0x1f96_data",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0562b720",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "28d3f70300000000",
+      "va": "0x0563b720",
+      "desc": "0x560c110[0x1f96] (EI_EV_offset_cine_low) validator fn0 -> 0x3f7d328 (.data.rel.ro)"
+    },
+    {
+      "id": "validator_0x1f96_rela",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x00967368",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "28d3f70300000000",
+      "va": "0x00967368",
+      "desc": "0x560c110[0x1f96] (EI_EV_offset_cine_low) R_AARCH64_RELATIVE r_addend -> 0x3f7d328 (.rela.dyn)"
+    },
+    {
+      "id": "validator_0x1f97_data",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0562b738",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "28d3f70300000000",
+      "va": "0x0563b738",
+      "desc": "0x560c110[0x1f97] (EI_EV_offset_cine_high) validator fn0 -> 0x3f7d328 (.data.rel.ro)"
+    },
+    {
+      "id": "validator_0x1f97_rela",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x00967380",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "28d3f70300000000",
+      "va": "0x00967380",
+      "desc": "0x560c110[0x1f97] (EI_EV_offset_cine_high) R_AARCH64_RELATIVE r_addend -> 0x3f7d328 (.rela.dyn)"
+    },
+    {
+      "id": "ui_opt_0x404b65a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0404b65a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0404b65a",
+      "desc": "Option 583 (0x247, Cine EI Quick, f34=2) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x404b6da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0404b6da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0404b6da",
+      "desc": "Option 584 (0x248, Cine EI, f34=3) +0x6a"
+    },
+    {
+      "id": "ui_grp_0x5902a52",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x058f2a52",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x05902a52",
+      "desc": "Group key 452 (Base ISO, fam 0x664) +0x52"
+    },
+    {
+      "id": "ui_opt_0x3fcfcda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03fcfcda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x03fcfcda",
+      "desc": "Option 1819 (0x71b, Base ISO: ISO 800, f34=0) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x3fcfdda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03fcfdda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x03fcfdda",
+      "desc": "Option 1821 (0x71d, Base ISO: High Base ISO, f34=1) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x3fcfeda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03fcfeda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x03fcfeda",
+      "desc": "Option 1823 (0x71f, Base ISO: -, f34=2) +0x6a"
+    },
+    {
+      "id": "ui_grp_0x594336a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0593336a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0594336a",
+      "desc": "Group key 455 (Exposure Index low, fam 0x667) +0x52"
+    },
+    {
+      "id": "ui_opt_0x4031dda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04031dda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04031dda",
+      "desc": "Option 1858 (0x742, EI low, f34=1) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4031e5a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04031e5a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04031e5a",
+      "desc": "Option 1859 (0x743, EI low, f34=2) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4031eda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04031eda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04031eda",
+      "desc": "Option 1860 (0x744, EI low, f34=3) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4031f5a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04031f5a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04031f5a",
+      "desc": "Option 1861 (0x745, EI low, f34=4) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4031fda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04031fda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04031fda",
+      "desc": "Option 1862 (0x746, EI low, f34=5) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x403205a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0403205a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0403205a",
+      "desc": "Option 1863 (0x747, EI low, f34=6) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x40320da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040320da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040320da",
+      "desc": "Option 1864 (0x748, EI low, f34=7) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x403215a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0403215a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0403215a",
+      "desc": "Option 1865 (0x749, EI low, f34=8) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x40321da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040321da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040321da",
+      "desc": "Option 1866 (0x74a, EI low, f34=9) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x403225a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0403225a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0403225a",
+      "desc": "Option 1867 (0x74b, EI low, f34=10) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x40322da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040322da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040322da",
+      "desc": "Option 1868 (0x74c, EI low, f34=11) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x403235a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0403235a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0403235a",
+      "desc": "Option 1869 (0x74d, EI low, f34=12) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x40323da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040323da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040323da",
+      "desc": "Option 1870 (0x74e, EI low, f34=13) +0x6a"
+    },
+    {
+      "id": "t2_3200_rx_cave_highbase",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f7d334",
+      "size": 48,
+      "expected_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "new_hex": "002000511f180071e0279f1ac0035fd6000400511f4c0071e0279f1ac0035fd6001c00511f340071e0279f1ac0035fd6",
+      "va": "0x03f7d334",
+      "desc": "Tier 2 (step=20/ISO 3200) RX cave (0x3f7d334..0x3f7d364, 48B): S_8_13, S_1_19, S_7_19."
+    },
+    {
+      "id": "validator_0x0665_data",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x05605a88",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "34d3f70300000000",
+      "va": "0x05615a88",
+      "desc": "0x560c110[0x0665] (PRM_setting_base_iso_switch_ei) validator fn0 -> 0x3f7d334 (.data.rel.ro)"
+    },
+    {
+      "id": "validator_0x0665_rela",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0092ad68",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "34d3f70300000000",
+      "va": "0x0092ad68",
+      "desc": "0x560c110[0x0665] (PRM_setting_base_iso_switch_ei) R_AARCH64_RELATIVE r_addend -> 0x3f7d334 (.rela.dyn)"
+    },
+    {
+      "id": "validator_0x0666_data",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x05605aa0",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "44d3f70300000000",
+      "va": "0x05615aa0",
+      "desc": "0x560c110[0x0666] (PRM_setting_exposure_index_base_iso_auto) validator fn0 -> 0x3f7d344 (.data.rel.ro)"
+    },
+    {
+      "id": "validator_0x0666_rela",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0092ad80",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "44d3f70300000000",
+      "va": "0x0092ad80",
+      "desc": "0x560c110[0x0666] (PRM_setting_exposure_index_base_iso_auto) R_AARCH64_RELATIVE r_addend -> 0x3f7d344 (.rela.dyn)"
+    },
+    {
+      "id": "validator_0x0668_data",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x05605ad0",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "54d3f70300000000",
+      "va": "0x05615ad0",
+      "desc": "0x560c110[0x0668] (PRM_setting_exposure_index_base_iso_high) validator fn0 -> 0x3f7d354 (.data.rel.ro)"
+    },
+    {
+      "id": "validator_0x0668_rela",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0092adb0",
+      "size": 8,
+      "expected_hex": "0cff940200000000",
+      "new_hex": "54d3f70300000000",
+      "va": "0x0092adb0",
+      "desc": "0x560c110[0x0668] (PRM_setting_exposure_index_base_iso_high) R_AARCH64_RELATIVE r_addend -> 0x3f7d354 (.rela.dyn)"
+    },
+    {
+      "id": "t2_3200_vt_ae8_step20_match",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x01c0d888",
+      "size": 4,
+      "expected_hex": "1f540071",
+      "new_hex": "1f500071",
+      "va": "0x01c0d888",
+      "desc": "util_instance::vt[+0xae8] (0x1c0d888): cmp w0,#0x15 -> cmp w0,#0x14 so step=20 (ISO 3200) resolves to option 0x71d (1821) instead of -1."
+    },
+    {
+      "id": "t2_3200_1f8a_rodata_default",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04ad8a2c",
+      "size": 4,
+      "expected_hex": "1a000000",
+      "new_hex": "14000000",
+      "va": "0x04ad8a2c",
+      "desc": ".rodata factory default for fid 0x1f8a (0x04ad8a28={0x1f8a, val}): 0x1a (ISO 12800) -> 0x14 (20 = ISO 3200)."
+    },
+    {
+      "id": "t2_3200_1f8a_vt_ae8_imm",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x01c0d884",
+      "size": 4,
+      "expected_hex": "000040b9",
+      "new_hex": "80028052",
+      "va": "0x01c0d884",
+      "desc": "NVRAM-immune fid 0x1f8a override (1/5) at util_instance::vt[+0xae8]: ldr w0,[x0] -> mov w0,#0x14."
+    },
+    {
+      "id": "t2_3200_1f8a_ev_ladder1_imm",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x025a03c0",
+      "size": 4,
+      "expected_hex": "000040b9",
+      "new_hex": "80028052",
+      "va": "0x025a03c0",
+      "desc": "NVRAM-immune fid 0x1f8a override (2/5) at EV ladder 1 (0x25a0314): ldr w0,[x0] -> mov w0,#0x14."
+    },
+    {
+      "id": "t2_3200_1f8a_ev_ladder2_imm",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x025a0548",
+      "size": 4,
+      "expected_hex": "000040b9",
+      "new_hex": "80028052",
+      "va": "0x025a0548",
+      "desc": "NVRAM-immune fid 0x1f8a override (3/5) at EV ladder 2 (0x25a0424): ldr w0,[x0] -> mov w0,#0x14."
+    },
+    {
+      "id": "t2_3200_1f8a_consumer4_imm",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02edf7a0",
+      "size": 4,
+      "expected_hex": "140040b9",
+      "new_hex": "94028052",
+      "va": "0x02edf7a0",
+      "desc": "NVRAM-immune fid 0x1f8a override (4/5) at 0x2edf7a0: ldr w20,[x0] -> mov w20,#0x14."
+    },
+    {
+      "id": "t2_3200_1f8a_consumer5_imm",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03232624",
+      "size": 4,
+      "expected_hex": "000040b9",
+      "new_hex": "80028052",
+      "va": "0x03232624",
+      "desc": "NVRAM-immune fid 0x1f8a override (5/5) at 0x3232624 (right after Base Low mov w0,#0xe): ldr w0,[x0] -> mov w0,#0x14."
+    },
+    {
+      "id": "t2_3200_base_iso_1821_label_3200",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03fcfd78",
+      "size": 4,
+      "expected_hex": "a6a00002",
+      "new_hex": "62a00002",
+      "va": "0x03fcfd78",
+      "desc": "Relabel Base ISO option 1821 (0x71d, f34=1) +0x08 string ID from 0x0200a0a6 ('ISO 4000') to 0x0200a062 ('ISO 3200') for Profile A (step=20)."
+    },
+    {
+      "id": "t2_3200_base_iso_1821_icons_3200",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03fcfd90",
+      "size": 8,
+      "expected_hex": "78030002bf2c0002",
+      "new_hex": "76030002be2c0002",
+      "va": "0x03fcfd90",
+      "desc": "Align Base ISO option 1821 (0x71d) +0x20/+0x24 icon IDs from ISO 4000 (0x02000378/0x02002cbf) to ISO 3200 (0x02000376/0x02002cbe, matching EI 1844/1878)."
+    },
+    {
+      "id": "p5_rx_cave",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f7d600",
+      "size": 332,
+      "expected_hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "new_hex": "239100f063c00e911f0003eba1010054220040b9c3da85524300034b7f2400710801005482000037209900f000801391c0035fd6609500f000001191c0035fd6020c80b94b499517032440b9630800517f04007148010054031c40b97f040071a00000547f080071a100005480028052c0035fd6c0018052c0035fd6000440b9c0035fd6c3a700f063002d911f0003eb81fbff54220040b9c3d585524300034b7f040071e8faff54820240b9e3818b525f00036b61faff54a3818b52830200b9d0ffff17160040b9df0600714000005416008052c0035fd6000040b91f0400714000005400008052c0035fd6150040b9a00600511f48007149000054f5008052c0035fd6010040b9200400511f48007149000054e1008052c0035fd6150040b9a01e00511f30007149000054b5018052c0035fd6010040b9201c00511f30007149000054a1018052c0035fd6",
+      "va": "0x03f7d600",
+      "desc": "Phase 5 RX cave (0x3f7d600..0x3f7d74c, 332B): PIE-safe 0x51a43b0 ISO 800/3200 rule hook, 0x4029 race guard, 0x5478b40 23567->23565 repair, and NVRAM-immune base/EI normalizers."
+    },
+    {
+      "id": "p5_p0_1a_rule_lookup_hook",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x024cfb6c",
+      "size": 4,
+      "expected_hex": "020c80b9",
+      "new_hex": "a5b66a14",
+      "va": "0x024cfb6c",
+      "desc": "Hook 0x024cfb6c entry -> cave_rule_lookup: maps PID 0x3aa Low(even 11990..11998)->0x052a44e0(ISO 800/0x3c81) and High(odd 11991..11999)->0x0522c440(ISO 3200/0x3c87) in 0x051a43b0 for all 4 callers (writeback + availability/UI), leaving 11989(OFF) NULL."
+    },
+    {
+      "id": "p5_p0_1b_4029_iso_guard",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x035f66b0",
+      "size": 4,
+      "expected_hex": "000440b9",
+      "new_hex": "e61b2694",
+      "va": "0x035f66b0",
+      "desc": "Belt-and-suspenders 0x4029 ISO step guard at 0x035f66b0: when fid 0x059e in {2,3} (Quick/Cine) and fid 0x1f8b==1/2, forces step 14 (0x14=800) / step 20 (0x1a=3200) eliminating any notification-queue race; OFF/FLEX untouched."
+    },
+    {
+      "id": "p5_p1_1a_0af9_repair_hook",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x024d2400",
+      "size": 4,
+      "expected_hex": "dbf5ff97",
+      "new_hex": "a1ac6a94",
+      "va": "0x024d2400",
+      "desc": "Hook 0x024d2400 (0x024d2338 writeback) -> cave_repair_0af9: when PID 0x3a3 in {11950=QUICK, 11951=CINE} and saved PID 0xaf9==23567('-'), atomically repairs *x20 to 23565 (Low) while preserving 23565/23566."
+    },
+    {
+      "id": "p5_p1_1b_270ba40_quick_clamp",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0270ba40",
+      "size": 4,
+      "expected_hex": "150040b9",
+      "new_hex": "2bc76194",
+      "va": "0x0270ba40",
+      "desc": "0x0270b990 Quick branch: clamp out-of-range NVRAM fid 0x0666 (e.g. 25) to 7 (ISO 800) before Base ISO switch comparison."
+    },
+    {
+      "id": "p5_p1_1b_270ba94_base_norm_w22",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0270ba94",
+      "size": 4,
+      "expected_hex": "160040b9",
+      "new_hex": "0cc76194",
+      "va": "0x0270ba94",
+      "desc": "0x0270b990 Cine EI branch: normalize invalid fid 0x0664==2('-') to 0(Low) so w20=1(Low) and 0x0270bc28 writes valid 0 back to fid 0x0664."
+    },
+    {
+      "id": "p5_p1_1b_270bab4_high_clamp",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0270bab4",
+      "size": 4,
+      "expected_hex": "150040b9",
+      "new_hex": "1ac76194",
+      "va": "0x0270bab4",
+      "desc": "0x0270b990 Cine EI High branch: clamp out-of-range NVRAM fid 0x0668 (e.g. 25) to 13 (ISO 3200)."
+    },
+    {
+      "id": "p5_p1_1b_270bba8_base_norm_w0",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0270bba8",
+      "size": 4,
+      "expected_hex": "000040b9",
+      "new_hex": "ccc66194",
+      "va": "0x0270bba8",
+      "desc": "0x0270b990 Cine EI publish branch: normalize fid 0x0664==2('-') to 0(Low) so 0x1f96 (Low EV) is published instead of 0x1f97."
+    },
+    {
+      "id": "p5_p1_1c_25a0358_quick_clamp1",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x025a0358",
+      "size": 4,
+      "expected_hex": "010040b9",
+      "new_hex": "eb746794",
+      "va": "0x025a0358",
+      "desc": "0x025a0314 EV ladder Quick load 1: clamp out-of-range NVRAM fid 0x0666 (e.g. 25) to 7 (ISO 800) -> 0.0 EV, never -1."
+    },
+    {
+      "id": "p5_p1_1c_25a036c_quick_clamp2",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x025a036c",
+      "size": 4,
+      "expected_hex": "150040b9",
+      "new_hex": "e0746794",
+      "va": "0x025a036c",
+      "desc": "0x025a0314 EV ladder Quick load 2: clamp out-of-range NVRAM fid 0x0666 (e.g. 25) to 7 (ISO 800) consistently with load 1."
+    },
+    {
+      "id": "p5_p1_1c_25a039c_base2_to_low",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x025a039c",
+      "size": 4,
+      "expected_hex": "81fdff54",
+      "new_hex": "a1010054",
+      "va": "0x025a039c",
+      "desc": "0x025a0314 EV ladder Cine EI base check: b.ne 0x25a034c(-1) -> b.ne 0x25a03d0(Low) so base==2('-') computes Low EV instead of returning -1."
+    },
+    {
+      "id": "p5_p1_1c_25a03a4_high_clamp",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x025a03a4",
+      "size": 4,
+      "expected_hex": "010040b9",
+      "new_hex": "e4746794",
+      "va": "0x025a03a4",
+      "desc": "0x025a0314 EV ladder Cine EI High load: clamp out-of-range NVRAM fid 0x0668 (e.g. 25) to 13 (ISO 3200) -> 0.0 EV, never -1."
+    },
+    {
+      "id": "p5_p1_1d_rodata_0665_default",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04ad375c",
+      "size": 4,
+      "expected_hex": "0e000000",
+      "new_hex": "0d000000",
+      "va": "0x04ad375c",
+      "desc": ".rodata factory default fid 0x0665 (base_iso_switch_ei): 14 (ISO 4000) -> 13 (ISO 3200, matches validator S_8_13)."
+    },
+    {
+      "id": "p5_p1_1d_rodata_0666_default",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04ad3764",
+      "size": 4,
+      "expected_hex": "19000000",
+      "new_hex": "07000000",
+      "va": "0x04ad3764",
+      "desc": ".rodata factory default fid 0x0666 (Quick EI): 25 (ISO 51200, out-of-range) -> 7 (ISO 800, 0.0 EV, matches validator S_1_19)."
+    },
+    {
+      "id": "p5_p1_1d_rodata_0668_default",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04ad3774",
+      "size": 4,
+      "expected_hex": "19000000",
+      "new_hex": "0d000000",
+      "va": "0x04ad3774",
+      "desc": ".rodata factory default fid 0x0668 (Cine EI High): 25 (ISO 51200, out-of-range) -> 13 (ISO 3200, 0.0 EV, matches validator S_7_19)."
+    },
+    {
+      "id": "p5_p1_3a_slot4_294f6a0",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0283013c",
+      "size": 8,
+      "expected_hex": "e0c1029000104fb9",
+      "new_hex": "80028052c0035fd6",
+      "va": "0x0283013c",
+      "desc": "0x054b43e0[0x1f8a] slot 4 (called by 0x0294f6a0(0x1f8a)): mov w0, #0x14; ret (eliminates stale 26)."
+    },
+    {
+      "id": "p5_p1_3b_slot5_294f6bc",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x028aa5f0",
+      "size": 8,
+      "expected_hex": "00be02d000104fb9",
+      "new_hex": "80028052c0035fd6",
+      "va": "0x028aa5f0",
+      "desc": "0x054b43e0[0x1f8a] slot 5 (called by 0x0294f6bc(0x1f8a)): mov w0, #0x14; ret (eliminates stale 26)."
+    },
+    {
+      "id": "p5_p1_3c_slot1_294f684",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02830118",
+      "size": 8,
+      "expected_hex": "e0c1029000284fb9",
+      "new_hex": "80028052c0035fd6",
+      "va": "0x02830118",
+      "desc": "0x054b43e0[0x1f8a] slot 1 (called by 0x0294f684(0x1f8a), reads staged 0x0806cf28): mov w0, #0x14; ret."
+    },
+    {
+      "id": "p5_p1_3d_nvram_restore1",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02a541b8",
+      "size": 4,
+      "expected_hex": "61f241b9",
+      "new_hex": "81028052",
+      "va": "0x02a541b8",
+      "desc": "NVRAM restore of fid 0x1f8a into 0x0806cf10: ldr w1,[x19,#0x1f0] -> mov w1, #0x14."
+    },
+    {
+      "id": "p5_p1_3d_nvram_restore2",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02a541c4",
+      "size": 4,
+      "expected_hex": "61f241b9",
+      "new_hex": "81028052",
+      "va": "0x02a541c4",
+      "desc": "NVRAM restore of fid 0x1f8a into 0x0806cf18: ldr w1,[x19,#0x1f0] -> mov w1, #0x14."
+    },
+    {
+      "id": "p5_p1_3e_setter_2cfa218",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02cfa218",
+      "size": 4,
+      "expected_hex": "610240b9",
+      "new_hex": "81028052",
+      "va": "0x02cfa218",
+      "desc": "Dynamic setter 0x02cfa1fc for fid 0x1f8a: ldr w1,[x19] -> mov w1, #0x14."
+    },
+    {
+      "id": "p5_p1_3f_snap_reader1",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0203f8c0",
+      "size": 4,
+      "expected_hex": "000040b9",
+      "new_hex": "80028052",
+      "va": "0x0203f8c0",
+      "desc": "0x0291df54 reader at 0x0203f8c0: ldr w0,[x0] -> mov w0, #0x14."
+    },
+    {
+      "id": "p5_p1_3f_snap_reader2",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02040c1c",
+      "size": 4,
+      "expected_hex": "000040b9",
+      "new_hex": "80028052",
+      "va": "0x02040c1c",
+      "desc": "0x0291df54 reader at 0x02040c1c: ldr w0,[x0] -> mov w0, #0x14."
+    },
+    {
+      "id": "p5_p1_3f_save_reader",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02a541e4",
+      "size": 4,
+      "expected_hex": "010040b9",
+      "new_hex": "81028052",
+      "va": "0x02a541e4",
+      "desc": "0x0291df54 NVRAM save reader at 0x02a541e4: ldr w1,[x0] -> mov w1, #0x14."
+    },
+    {
+      "id": "p5_p1_3f_backup_reader",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02efae04",
+      "size": 4,
+      "expected_hex": "000040b9",
+      "new_hex": "80028052",
+      "va": "0x02efae04",
+      "desc": "0x0291df54 backup reader at 0x02efae04: ldr w0,[x0] -> mov w0, #0x14."
+    },
+    {
+      "id": "p5_p1_3f_staged_reader",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02f493d4",
+      "size": 4,
+      "expected_hex": "011040b9",
+      "new_hex": "81028052",
+      "va": "0x02f493d4",
+      "desc": "0x0291df68 staged reader at 0x02f493d4: ldr w1,[x0,#0x10] -> mov w1, #0x14."
+    },
+    {
+      "id": "p6_rx_cave",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f7d750",
+      "size": 292,
+      "expected_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "new_hex": "610302f0217047b9210800513f04007168010054610702f021584fb93f040071a00000543f080071a100005480028052c0035fd6c0018052c0035fd600d842b9c0035fd6800302b000801091e10bbfa9010040b9220400515f48007169000054e1008052010000b9e10bc1a8c0035fd6800302b000401291e10bbfa9010040b9221c00515f30007169000054a1018052010000b9e10bc1a8c0035fd6800302b000601191e10bbfa9010040b9220400515f30007169000054e1008052010000b9e10bc1a8c0035fd6800302b000a00f91e10bbfa9010040b9222000515f18007169000054a1018052010000b9e10bc1a8c0035fd6617a47b9221c00515f30007149000054a1018052c0035fd6610a47b9220400515f48007149000054e1008052c0035fd6",
+      "va": "0x03f7d750",
+      "desc": "Phase 6 RX cave (0x3f7d750..0x3f7d874, 292B): XC602 0x4029 Cine EI ISO guard + ABI-safe in-place healers for fid 0x0665/0x0666/0x0667/0x0668 & NVRAM restore clamps."
+    },
+    {
+      "id": "p6_p0_a_xc_4029_guard",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0313b274",
+      "size": 4,
+      "expected_hex": "00d842b9",
+      "new_hex": "37093994",
+      "va": "0x0313b274",
+      "desc": "XC602 second 0x4029 ISO packet builder (0x03137fe0->0x0313af38->0x0313b1e8->0x0313b260): replaces XC602 ldr w0,[x0,#0x2d8] with bl cave_xc_4029_iso_guard; forces step 14(0x14=800)/20(0x1a=3200) when fid 0x059e in {2,3} and fid 0x1f8b in {1,2}; OFF/FLEX 100% untouched."
+    },
+    {
+      "id": "p6_p1_a_get_ptr_0666_heal",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x028f6ff0",
+      "size": 4,
+      "expected_hex": "a0b602f0",
+      "new_hex": "e9195a14",
+      "va": "0x028f6ff0",
+      "desc": "Heal fid 0x0666 (Quick EI, 0x07fee420) in-place on access (outside 1..19 -> 7=ISO 800): closes 0x0270cd38 and all 37 callers of 0x028f6ff0 against stale NVRAM 25."
+    },
+    {
+      "id": "p6_p1_a_get_ptr_0668_heal",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x028f7040",
+      "size": 4,
+      "expected_hex": "a0b602d0",
+      "new_hex": "e0195a14",
+      "va": "0x028f7040",
+      "desc": "Heal fid 0x0668 (High EI, 0x07fee490) in-place on access (outside 7..19 -> 13=ISO 3200): closes 0x0270cad8 and all 30 callers of 0x028f7040 against stale NVRAM 25."
+    },
+    {
+      "id": "p6_p1_a_get_ptr_0667_heal",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x028f7018",
+      "size": 4,
+      "expected_hex": "a0b602d0",
+      "new_hex": "f5195a14",
+      "va": "0x028f7018",
+      "desc": "Heal fid 0x0667 (Low EI, 0x07fee458) in-place on access (outside 1..13 -> 7=ISO 800) across all 30 callers."
+    },
+    {
+      "id": "p6_p1_a_get_ptr_0665_heal",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x028f6fc8",
+      "size": 4,
+      "expected_hex": "a0b602f0",
+      "new_hex": "141a5a14",
+      "va": "0x028f6fc8",
+      "desc": "Heal fid 0x0665 (Switch EI, 0x07fee3e8) in-place on access (outside 8..14 -> 13=ISO 3200) across all 35 callers."
+    },
+    {
+      "id": "p6_p1_a_nvram_0668_shadow",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02b2e320",
+      "size": 4,
+      "expected_hex": "617a47b9",
+      "new_hex": "493d5194",
+      "va": "0x02b2e320",
+      "desc": "NVRAM restore of fid 0x0668 shadow (0x07fee498): clamp out-of-range NVRAM 25 -> 13 (ISO 3200) at boot."
+    },
+    {
+      "id": "p6_p1_a_nvram_0668_live",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02b2e32c",
+      "size": 4,
+      "expected_hex": "617a47b9",
+      "new_hex": "463d5194",
+      "va": "0x02b2e32c",
+      "desc": "NVRAM restore of fid 0x0668 live (0x07fee490): clamp out-of-range NVRAM 25 -> 13 (ISO 3200) at boot."
+    },
+    {
+      "id": "p6_p1_a_nvram_0666_shadow",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02b2e450",
+      "size": 4,
+      "expected_hex": "610a47b9",
+      "new_hex": "033d5194",
+      "va": "0x02b2e450",
+      "desc": "NVRAM restore of fid 0x0666 shadow (0x07fee428): clamp out-of-range NVRAM 25 -> 7 (ISO 800) at boot."
+    },
+    {
+      "id": "p6_p1_a_nvram_0666_live",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02b2e45c",
+      "size": 4,
+      "expected_hex": "610a47b9",
+      "new_hex": "003d5194",
+      "va": "0x02b2e45c",
+      "desc": "NVRAM restore of fid 0x0666 live (0x07fee420): clamp out-of-range NVRAM 25 -> 7 (ISO 800) at boot."
+    },
+    {
+      "id": "p6_p1_b_restore_3007d4c",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03007d4c",
+      "size": 4,
+      "expected_hex": "a1aa46b9",
+      "new_hex": "81028052",
+      "va": "0x03007d4c",
+      "desc": "Backup/recall restore at 0x03007d4c (feeding 0x03007d64 bl 0x02663ff0 for fid 0x1f8a): ldr w1,[x21,#0x6a8] -> mov w1, #0x14 (never restores 26)."
+    },
+    {
+      "id": "p6_p1_b_restore_302f9a0",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0302f9a0",
+      "size": 4,
+      "expected_hex": "21ab46b9",
+      "new_hex": "81028052",
+      "va": "0x0302f9a0",
+      "desc": "Backup/recall restore at 0x0302f9a0 (feeding 0x0302f9b8 bl 0x02663ff0 for fid 0x1f8a): ldr w1,[x25,#0x6a8] -> mov w1, #0x14 (never restores 26)."
+    },
+    {
+      "id": "p6_p1_b_setter_2cfa258",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02cfa258",
+      "size": 4,
+      "expected_hex": "011040b9",
+      "new_hex": "81028052",
+      "va": "0x02cfa258",
+      "desc": "Dynamic setter 0x02cfa1fc commit load at 0x02cfa258: ldr w1,[x0,#0x10] -> mov w1, #0x14."
+    },
+    {
+      "id": "p6_p1_b_slot2_2830124",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02830124",
+      "size": 20,
+      "expected_hex": "e1bc02b021803491217c429120f001b920f801b9",
+      "new_hex": "e1c102908002805220100fb920180fb9c0035fd6",
+      "va": "0x02830124",
+      "desc": "0x054b43e0[0x1f8a] slot 2 writer (0x0294f6d8): force 0x14 into [0x0806cf10] & [0x0806cf18] in-place."
+    },
+    {
+      "id": "p6_p1_b_slot3_28cf678",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x028cf678",
+      "size": 20,
+      "expected_hex": "e1b702d021803491217c429120f001b920f801b9",
+      "new_hex": "e1bc02b08002805220100fb920180fb9c0035fd6",
+      "va": "0x028cf678",
+      "desc": "0x054b43e0[0x1f8a] slot 3 writer (0x0294f6f8): force 0x14 into [0x0806cf10] & [0x0806cf18] in-place."
+    },
+    {
+      "id": "ui_grp_0x591fc7a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0590fc7a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0591fc7a",
+      "desc": "Group key 453 (Base ISO Switch EI, fam 0x665) +0x52"
+    },
+    {
+      "id": "ui_opt_0x40095da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040095da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040095da",
+      "desc": "Option 1824 (Switch EI, f34=8) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x400965a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0400965a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0400965a",
+      "desc": "Option 1825 (Switch EI, f34=9) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x40096da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040096da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040096da",
+      "desc": "Option 1826 (Switch EI, f34=10) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x400975a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0400975a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0400975a",
+      "desc": "Option 1827 (Switch EI, f34=11) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x40097da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040097da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040097da",
+      "desc": "Option 1828 (Switch EI, f34=12) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x400985a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0400985a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0400985a",
+      "desc": "Option 1829 (Switch EI, f34=13) +0x6a"
+    },
+    {
+      "id": "ui_grp_0x5947fca",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x05937fca",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x05947fca",
+      "desc": "Group key 454 (Exposure Index all, fam 0x666) +0x52"
+    },
+    {
+      "id": "ui_opt_0x4034d5a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04034d5a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04034d5a",
+      "desc": "Option 1832 (EI all, f34=1) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4034dda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04034dda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04034dda",
+      "desc": "Option 1833 (EI all, f34=2) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4034e5a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04034e5a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04034e5a",
+      "desc": "Option 1834 (EI all, f34=3) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4034eda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04034eda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04034eda",
+      "desc": "Option 1835 (EI all, f34=4) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4034f5a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04034f5a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04034f5a",
+      "desc": "Option 1836 (EI all, f34=5) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4034fda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04034fda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04034fda",
+      "desc": "Option 1837 (EI all, f34=6) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x403505a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0403505a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0403505a",
+      "desc": "Option 1838 (EI all, f34=7) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x40350da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040350da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040350da",
+      "desc": "Option 1839 (EI all, f34=8) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x403515a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0403515a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0403515a",
+      "desc": "Option 1840 (EI all, f34=9) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x40351da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040351da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040351da",
+      "desc": "Option 1841 (EI all, f34=10) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x403525a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0403525a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0403525a",
+      "desc": "Option 1842 (EI all, f34=11) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x40352da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040352da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040352da",
+      "desc": "Option 1843 (EI all, f34=12) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x403535a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0403535a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0403535a",
+      "desc": "Option 1844 (EI all, f34=13) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x40353da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040353da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040353da",
+      "desc": "Option 1845 (EI all, f34=14) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x403545a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0403545a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0403545a",
+      "desc": "Option 1846 (EI all, f34=15) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x40354da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040354da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040354da",
+      "desc": "Option 1847 (EI all, f34=16) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x403555a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0403555a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0403555a",
+      "desc": "Option 1848 (EI all, f34=17) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x40355da",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x040355da",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x040355da",
+      "desc": "Option 1849 (EI all, f34=18) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x403565a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0403565a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0403565a",
+      "desc": "Option 1850 (EI all, f34=19) +0x6a"
+    },
+    {
+      "id": "ui_grp_0x594808a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0593808a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0594808a",
+      "desc": "Group key 456 (Exposure Index high, fam 0x668) +0x52"
+    },
+    {
+      "id": "ui_opt_0x4035a5a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04035a5a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04035a5a",
+      "desc": "Option 1872 (EI high, f34=7) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4035ada",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04035ada",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04035ada",
+      "desc": "Option 1873 (EI high, f34=8) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4035b5a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04035b5a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04035b5a",
+      "desc": "Option 1874 (EI high, f34=9) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4035bda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04035bda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04035bda",
+      "desc": "Option 1875 (EI high, f34=10) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4035c5a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04035c5a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04035c5a",
+      "desc": "Option 1876 (EI high, f34=11) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4035cda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04035cda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04035cda",
+      "desc": "Option 1877 (EI high, f34=12) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4035d5a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04035d5a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04035d5a",
+      "desc": "Option 1878 (EI high, f34=13) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4035dda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04035dda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04035dda",
+      "desc": "Option 1879 (EI high, f34=14) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4035e5a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04035e5a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04035e5a",
+      "desc": "Option 1880 (EI high, f34=15) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4035eda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04035eda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04035eda",
+      "desc": "Option 1881 (EI high, f34=16) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4035f5a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04035f5a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04035f5a",
+      "desc": "Option 1882 (EI high, f34=17) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x4035fda",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x04035fda",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x04035fda",
+      "desc": "Option 1883 (EI high, f34=18) +0x6a"
+    },
+    {
+      "id": "ui_opt_0x403605a",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x0403605a",
+      "size": 2,
+      "expected_hex": "0000",
+      "new_hex": "0100",
+      "va": "0x0403605a",
+      "desc": "Option 1884 (EI high, f34=19) +0x6a"
+    },
+    {
+      "id": "p9_L1_lcd_ei_text",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x042e8a53",
+      "size": 1,
+      "expected_hex": "00",
+      "new_hex": "01",
+      "va": "0x042e8a53",
+      "desc": "scr0132_0001 LCD slot 0x1a5 (view_mp_exposure_index) T3[col19]"
+    },
+    {
+      "id": "p9_L1_lcd_ei_touch_btn",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x042eb0f3",
+      "size": 1,
+      "expected_hex": "00",
+      "new_hex": "01",
+      "va": "0x042eb0f3",
+      "desc": "scr0132_0001 LCD slot 0x1a4 (EI touch button ctrl=0x1ba) T3[col19]"
+    },
+    {
+      "id": "p9_L1_evf_ei_text",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x042f07b3",
+      "size": 1,
+      "expected_hex": "00",
+      "new_hex": "01",
+      "va": "0x042f07b3",
+      "desc": "scr0132_0002 EVF slot 0x16d (view_mp_exposure_index) T3[col19]"
+    },
+    {
+      "id": "p9_L2_rt_52c_iso_ei",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03ec973a",
+      "size": 14,
+      "expected_hex": "0000000000000000000000000000",
+      "new_hex": "0000000000000101010001010000",
+      "va": "0x03ec973a",
+      "desc": "[0x5a149f8] 0x03ec9630 col19: enable 0x52c (ISO/EI) for 0x01c14dac -> 0x01c1a6b8 ISO->ISO/EI promotion & 0x02372664 defaults"
+    },
+    {
+      "id": "p9_L2_rt_52d_sw_baseiso",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03ec996a",
+      "size": 14,
+      "expected_hex": "0000000000000000000000000000",
+      "new_hex": "0000000000000101000000010000",
+      "va": "0x03ec996a",
+      "desc": "[0x5a149f8] 0x03ec9860 col19: enable 0x52d (Switch Base ISO) for 0x01c14dac"
+    },
+    {
+      "id": "p9_L2_rt_1b4_iso_movie0",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03ec9622",
+      "size": 14,
+      "expected_hex": "0101010001010101010001010000",
+      "new_hex": "0101010001010000000000000000",
+      "va": "0x03ec9622",
+      "desc": "[0x5a149f8] 0x03ec9518 col19: match col 1/17/18 on 0x1b4 (ISO) Movie bits = 0 (Still bits kept 1)"
+    },
+    {
+      "id": "p9_L2_fn_1b4_iso",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f01195",
+      "size": 3,
+      "expected_hex": "010100",
+      "new_hex": "010000",
+      "va": "0x03f01195",
+      "desc": "Fn Menu 0x03f01158 col19: 0x1b4 (ISO) Movie bit 1->0 (replaced by 0x52c ISO/EI)"
+    },
+    {
+      "id": "p9_L2_fn_52c_iso_ei",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f01215",
+      "size": 3,
+      "expected_hex": "000000",
+      "new_hex": "000100",
+      "va": "0x03f01215",
+      "desc": "Fn Menu 0x03f011d8 col19: enable 0x52c (ISO/EI) in Movie Fn Menu"
+    },
+    {
+      "id": "p9_L2_fn_1b8_base_iso",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f01255",
+      "size": 3,
+      "expected_hex": "000000",
+      "new_hex": "000100",
+      "va": "0x03f01255",
+      "desc": "Fn Menu 0x03f01218 col19: enable 0x1b8 (Base ISO) in Movie Fn Menu"
+    },
+    {
+      "id": "p9_L2_ck_1b4_iso",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f3b64a",
+      "size": 14,
+      "expected_hex": "0101010001010101010001010000",
+      "new_hex": "0101010001010000000000000000",
+      "va": "0x03f3b64a",
+      "desc": "Custom Key 0x03f3b53c col19: 0x1b4 (ISO) Movie bits -> 0 (Still kept 1)"
+    },
+    {
+      "id": "p9_L2_ck_52c_iso_ei",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f3b766",
+      "size": 14,
+      "expected_hex": "0000000000000000000000000000",
+      "new_hex": "0000000000000101010001010000",
+      "va": "0x03f3b766",
+      "desc": "Custom Key 0x03f3b658 col19: enable 0x52c (ISO/EI) in Movie Custom Key / Dial"
+    },
+    {
+      "id": "p9_L2_ck_52d_sw_baseiso",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f3b99e",
+      "size": 14,
+      "expected_hex": "0000000000000000000000000000",
+      "new_hex": "0000000000000101000000010000",
+      "va": "0x03f3b99e",
+      "desc": "Custom Key 0x03f3b890 col19: enable 0x52d (Switch Base ISO) in Movie Custom Key"
+    },
+    {
+      "id": "p9_L2_md_52c_iso_ei",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03ef3187",
+      "size": 5,
+      "expected_hex": "0000000000",
+      "new_hex": "0101010000",
+      "va": "0x03ef3187",
+      "desc": "My Dial 0x03ef3120 col19: enable 0x52c (ISO/EI) in My Dial 1/2/3"
+    },
+    {
+      "id": "p10_P10-1_hook",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x02ee24fc",
+      "size": 4,
+      "expected_hex": "f503022a",
+      "new_hex": "e16c4294",
+      "va": "0x02ee24fc",
+      "desc": "Hook 0x02ee24e0(hw_key, still, movie, pb) to promote Movie 0x1b4 or 0x576 (Follow Still -> 0x1b4) to 0x52c (ISO/EI -> keysvc 0x00be -> EVENT_FUNC_CUSTOM_ISO_EI_ON 0x021600b1 -> 0x01be892c). Still/PB untouched; all 104 screen controllers + dedicated_scr[1..4] handle [0x46] and [0xb1] identically."
+    },
+    {
+      "id": "p10_P10-1_cave",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f7d880",
+      "size": 36,
+      "expected_hex": "000000000000000000000000000000000000000000000000000000000000000000000000",
+      "new_hex": "f503022abfd20671a0000054bfda1571810000543fd006714100005495a58052c0035fd6",
+      "va": "0x03f7d880",
+      "desc": "Cave stub for P10-1_hook; preserves x0/x1/x2/x19/x20/x29/sp, sets w21."
+    },
+    {
+      "id": "p10_P10-2_iso_dial",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x01be82e8",
+      "size": 4,
+      "expected_hex": "a718ff97",
+      "new_hex": "d218ff97",
+      "va": "0x01be82e8",
+      "desc": "Route 0x1b4 (ISO) in 0x01be7f04 through 0x01bae630 (strict superset of 0x01bae584: calls 0x01bae584 in Still/Off/Flex; steps EI Auto/Low/High in Cine EI Quick/Cine EI)."
+    },
+    {
+      "id": "p10_P10-3_front",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x01c162a8",
+      "size": 4,
+      "expected_hex": "c0035fd6",
+      "new_hex": "829d8d14",
+      "va": "0x01c162a8",
+      "desc": "Front Dial getter wrapper (0x01c16284 -> 0x01c0cbe4, FIDs 0x0781/0x0782): tail-promote 0x1b4 -> 0x52c in Movie/S&Q for both dial dispatch and Live-View dial HUD (0x024185ec)."
+    },
+    {
+      "id": "p10_P10-3_rearl",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x01c162d0",
+      "size": 4,
+      "expected_hex": "c0035fd6",
+      "new_hex": "789d8d14",
+      "va": "0x01c162d0",
+      "desc": "Rear Dial L getter wrapper (0x01c162ac -> 0x01c0cdd8, FIDs 0x0783/0x0784): tail-promote 0x1b4 -> 0x52c in Movie/S&Q."
+    },
+    {
+      "id": "p10_P10-3_rearr",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x01c162f8",
+      "size": 4,
+      "expected_hex": "c0035fd6",
+      "new_hex": "6e9d8d14",
+      "va": "0x01c162f8",
+      "desc": "Rear Dial R / Exp Comp Dial getter wrapper (0x01c162d4 -> 0x01c0cfcc, FIDs 0x0785/0x0786): tail-promote 0x1b4 -> 0x52c in Movie/S&Q."
+    },
+    {
+      "id": "p10_P10-3_wheel",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x01c16320",
+      "size": 4,
+      "expected_hex": "c0035fd6",
+      "new_hex": "649d8d14",
+      "va": "0x01c16320",
+      "desc": "Control Wheel / Rear Wheel getter wrapper (0x01c162fc -> 0x01c0d1c0, FIDs 0x0787/0x0788): tail-promote 0x1b4 -> 0x52c in Movie/S&Q."
+    },
+    {
+      "id": "p10_P10-3_cave",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f7d8b0",
+      "size": 72,
+      "expected_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "new_hex": "1fd0067101020054fd7bbda9fd030091f35301a9b3830091e00313aa47a6bd97b62da697140040b9e00313aa7aa5bd97803680525400003480a58052f35341a9fd7bc3a8c0035fd6",
+      "va": "0x03f7d8b0",
+      "desc": "Cave stub for P10-3: fast-path returns immediately if != 0x1b4; locks via 0x2ee71e8/0x2ee6ec4, promotes 0x1b4 -> 0x52c only when general_shooting_mode != 0."
+    },
+    {
+      "id": "p10_P10-4-OPT_hook",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x01be8308",
+      "size": 4,
+      "expected_hex": "b719ff97",
+      "new_hex": "7e558e94",
+      "va": "0x01be8308",
+      "desc": "Optional UX enhancement: in Movie Cine EI Quick / Cine EI (where Exposure Comp 0x1e0 is natively suppressed/dead), route stock Exposure Comp dial (0x1e0) to 0x01bae630 so Rear Dial R adjusts EI directly out-of-the-box without remapping. Still / Movie Log Off / Flexible ISO stay 100% stock Exposure Comp."
+    },
+    {
+      "id": "p10_P10-4-OPT_cave",
+      "layer": "cineei_p10_ap",
+      "file_offset": "0x03f7d900",
+      "size": 100,
+      "expected_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "new_hex": "fd7bbca9fd030091f35301a9f55b02a9f30300aaf403012ab5c30091e00315aa32a6bd97a12da697160040b976000034e0dda597160040b9e00315aa62a5bd97e00313aae103142adf0a0071f35341a9f55b42a9fd7bc4a84200005422c4701734c37017",
+      "va": "0x03f7d900",
+      "desc": "Cave stub for P10-4-OPT: checks general_shooting_mode != 0 and log_mode >= 2 under 0x2ee71e8/0x2ee6ec4 lock; tail-calls 0x01bae630 in Cine EI Quick / Cine EI, else 0x01bae9e4 (stock Exposure Comp)."
+    },
+    {
+      "id": "AP-1",
+      "layer": "cineei_p10_eibridge_ap",
+      "file_offset": "0x035bf358",
+      "size": 8,
+      "expected_hex": "3f0000b9c0035fd6",
+      "new_hex": "0af826141f2003d5",
+      "va": "0x035bf358",
+      "desc": "Branch 0x035BF358 (Sony EI apply stub, id=0xd6) -> 0x03F7D380 (ap_ei_sync_live); nop. Live-state authoritative: ignores stale captured arg.ei_idx/enable and enforces g_cam_state in {5,6}, g_mode_10fb in {0xb,0xc}, g_log_shooting in {2,3}, g_ei_idx < 26."
+    },
+    {
+      "id": "AP-2",
+      "layer": "cineei_p10_eibridge_ap",
+      "file_offset": "0x035bf370",
+      "size": 8,
+      "expected_hex": "3f0000b9c0035fd6",
+      "new_hex": "04f826141f2003d5",
+      "va": "0x035bf370",
+      "desc": "Branch 0x035BF370 (id=0xd9) -> 0x03F7D380 (ap_ei_sync_live); nop. Unified live-state sync/neutralization on Movie/Still/Playback transitions (ISO display unit)."
+    },
+    {
+      "id": "AP-3",
+      "layer": "cineei_p10_eibridge_ap",
+      "file_offset": "0x035bf378",
+      "size": 8,
+      "expected_hex": "3f0000b9c0035fd6",
+      "new_hex": "02f826141f2003d5",
+      "va": "0x035bf378",
+      "desc": "Branch 0x035BF378 (id=0xda) -> 0x03F7D380 (ap_ei_sync_live); nop. Unified live-state sync/neutralization on Movie/Still/Playback transitions (dB display unit)."
+    },
+    {
+      "id": "AP-4",
+      "layer": "cineei_p10_eibridge_ap",
+      "file_offset": "0x03f7d380",
+      "size": 260,
+      "expected_hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "new_hex": "fd7bbda9fd030091f35301a9f30301aae80202d008b944b9081500511f05007168020054280402d0086143b9082d00511f050071c8010054680302f0087147b9080900511f05007128010054680702f008d94eb91f690071a2000054ab0300106959687828008052030000140800805209008052e827042980008052e183009142008052e30313aac9f4c697f35341a9fd7bc3a8c0035fd60000000000000000fd7bbea9fd030091f35301a9f30300aaf40301aa01008052d2ffff97e00313aae10314aaf35341a9fd7bc2a804f9c617a000c800fa0040019001f40180022003e803e2044006d007c409800ca00f88130019401f10270032803e204e0064007d409c00c8",
+      "va": "0x03f7d380",
+      "desc": "Phase 5 RX cave (260 B, 0x03F7D380..0x03F7D484): ap_ei_sync_live (152 B) + 8 B align + ap_set_lut_param_wrap (48 B) + ei_iso_lut_u16[26] (52 B). Shrinks cave by 16 B vs Phase 2 (276 B -> 260 B)."
+    },
+    {
+      "id": "AP-5",
+      "layer": "cineei_p10_eibridge_ap",
+      "file_offset": "0x035262a4",
+      "size": 4,
+      "expected_hex": "0ed80194",
+      "new_hex": "1f2003d5",
+      "va": "0x035262a4",
+      "desc": "NOP 0x035262A4 (bl #0x359c2dc -> 0x35bf370) inside sequence_set_iso_speed_rate::execute. Eliminates duplicate/out-of-order op=4 emission 28 insns before 0x03526318; return buffer [x21] ([x29+0x40]) is unconditionally overwritten 2 insns later at 0x035262AC (str w0, [x29, #0x40])."
+    },
+    {
+      "id": "AP-6",
+      "layer": "cineei_p10_eibridge_ap",
+      "file_offset": "0x035e7a68",
+      "size": 8,
+      "expected_hex": "7d4fed171f2003d5",
+      "new_hex": "6e5626141f2003d5",
+      "va": "0x035e7a68",
+      "desc": "Intentional XC602 redirect at 0x035E7A68 (XC602: b 0x0313B08C; nop -> Phase 5: b 0x03F7D420; nop). Wraps XC602 SetLutParam so ap_ei_sync_live emits LUT1 op=4 (0,0) on Task 160 FIFO queue strictly BEFORE XC602 0x0313B08C sends op=2 (ApplyMode activating PPLUT1 on out0/REC) and op=1 (SetLutParam), eliminating the P0-2 AP ordering window."
+    }
+  ]
+}

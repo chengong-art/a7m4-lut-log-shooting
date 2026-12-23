@@ -1,0 +1,29 @@
+{
+  "schema": "a7m4-cineei-manifest/1",
+  "device_model": "Sony ILCE-7M4",
+  "firmware_version": "6.02",
+  "base_upstream": {
+    "repo": "xcsilent/a7iv-video-extensions",
+    "commit": "60489debb69cda069b67ee6f1a75e9c1cfc97c689d5710802d39c1df06c9dad4",
+    "appFw_so_sha256": "0de401914d89f772c695b72c7d43a0d93c819050fbd19dfaa067018e4f8034b3",
+    "CPAPP_B_BIN_sha256": "9a1a0e03906a6a3fe473959603146118177f0b9d0d18ee11c04a80ce959645db"
+  },
+  "cineei_only_outputs": {
+    "appFw.so": {
+      "bytes": 98212632,
+      "sha256": "9177a3ea2edc73ec441140d7bc6f1e0103e64bfdbd39eb69eb9481bde900457e",
+      "patch_count": 160
+    },
+    "CPAPP-B.BIN": {
+      "bytes": 16236816,
+      "sha256": "dc9d12055221104df2ac821c5cbc23a848774d5ef679d28b217025fdf66ef783",
+      "patch_count": 6
+    }
+  },
+  "highlights": [
+    "Native Log Shooting menu exposure (Off / Flexible ISO / Cine EI Quick / Cine EI)",
+    "Dual Base ISO 800 / 3200 (0x4029 dual-path) & EI selector persistence",
+    "Live-View EI gain scaling + MLUT bypass bridge ('LUT1' op=4) with VEF playback 4x gain isolation",
+    "Native physical ISO button, Movie ISO/EI dials, and Exposure Comp dial -> EI promotion in Cine EI"
+  ]
+}
