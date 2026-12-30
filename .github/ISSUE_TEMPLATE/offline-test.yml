@@ -1,11 +1,11 @@
 name: 离线复现 / Offline test report
-description: 仅提交静态、离线构建或模拟器实验；请勿连接/刷写实机
+description: 提交静态分析、离线构建、模拟器实验或实机观察报告；请勿上传固件镜像、设备标识或私密数据
 title: "[Offline Test] "
 labels: ["offline-test"]
 body:
   - type: markdown
     attributes:
-      value: "**当前不是可刷写固件。请勿上传固件镜像、设备唯一标识或私密数据。**"
+      value: "**本仓库不分发 Sony 原厂或改造后的固件，也不含私钥。请勿上传固件镜像、设备唯一标识、私钥或私密数据。**"
   - type: dropdown
     id: evidence_type
     attributes:

@@ -1,6 +1,6 @@
 # 安全边界与披露
 
-这是离线分析项目；当前 `release_ready=false`，不是可刷写的固件，任何文件都不能作为机身升级包发布。
+本仓库仅分发离线分析工具、补丁定义与构建脚本，不分发 Sony 原厂或修改后的固件二进制，也不包含任何私钥。运行 `python3 build.py` 会在本地生成经你自有 RSA-2048 密钥签名的 `out/BODYDATA.DAT`（密钥对由脚本在本机生成）。归档的 `v3e2-once` 研究候选仍是明文、未签名的 FDAT（`release_ready=false`，见 [docs/STATUS.md](docs/STATUS.md)）。Unified 融合包尚待整机 SD 更新后冷启实测；刷写风险由用户自行承担。
 
 请勿通过 Issues/PR 上传 Sony 原厂固件、真实设备备份、识别信息、账号凭据、未获授权的第三方内容。
 
